@@ -1,0 +1,14 @@
+{
+  "$comment": "Target keywords per page, checked daily against the live page text and tracked in Google Search Console. Edit freely: paths match the URLs in sitemap.xml.",
+  "pages": {
+    "/": ["ai automation", "business automation", "crm automation", "lead scoring", "workflow automation", "ai receptionist"],
+    "/automation/": ["ai automation", "whatsapp bot", "telegram bot", "appointment booking", "lead capture", "ai receptionist"],
+    "/automation/real-estate": ["real estate automation", "deal sourcing", "lead scoring", "crm automation"],
+    "/automation/property-management": ["property management automation", "tenant intake", "maintenance", "owner reporting"],
+    "/automation/title-companies": ["title company automation", "closing coordination", "document collection", "order status"],
+    "/automation/real-estate-investors": ["real estate investors", "deal flow", "portfolio tracking", "investor reporting"],
+    "/automation/professional-services": ["professional services automation", "client intake", "scheduling", "crm automation"],
+    "/automation/agencies": ["agency automation", "client reporting", "lead routing", "onboarding"],
+    "/terms": []
+  }
+}
