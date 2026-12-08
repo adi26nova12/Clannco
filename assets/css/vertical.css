@@ -1435,7 +1435,7 @@ footer{
 .morph-cap h2{font-size:clamp(2.5rem,4.4vw,4.4rem);margin-bottom:18px}
 .morph-cap p{max-width:400px}
 .morph-steps{position:absolute;right:max(24px,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);display:grid;gap:16px;z-index:var(--z-raised-2)}
-.morph-step{display:flex;align-items:center;gap:13px;background:none;border:0;color:rgba(243,239,226,.38);font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;font-weight:900;justify-content:flex-end;transition:color .3s ease}
+.morph-step{display:flex;align-items:center;gap:13px;min-height:22px;cursor:pointer;background:none;border:0;color:rgba(243,239,226,.38);font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;font-weight:900;justify-content:flex-end;transition:color .3s ease}
 .morph-step::after{content:"";width:28px;height:2px;background:rgba(243,239,226,.18);transition:width .35s var(--e-out),background .35s ease}
 .morph-step.is-active{color:var(--brass-2)}
 .morph-step.is-active::after{width:58px;background:var(--brass-2)}

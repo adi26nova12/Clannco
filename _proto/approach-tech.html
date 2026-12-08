@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Approach &amp; Technology — Clannco (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07120D; --forest:#0D1F17; --forest-2:#143326; --forest-3:#183F2F; --forest-4:#1E4B38;
+  --brass:#C9A24A; --brass-2:#E6C766; --cream:#F3EFE2; --sage:#A8B4A3;
+  --headline:'Barlow Condensed',sans-serif; --body:'Barlow',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--ink);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+
+/* ---------- room: dark top falling to a lit forest floor, like a studio backdrop ---------- */
+.room{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
+  background:
+    radial-gradient(60% 45% at 52% 48%,rgba(230,199,102,.07),transparent 70%),
+    linear-gradient(180deg,var(--ink) 0%,var(--forest) 48%,var(--forest-3) 82%,var(--forest-4) 100%)}
+.room::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+.topbar{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3vw,40px);
+  font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,239,226,.7)}
+.topbar b{color:var(--cream);letter-spacing:.22em}
+.topbar span{color:var(--brass-2)}
+
+/* ---------- rig: desk + laptop share one tilt ---------- */
+.rig{position:absolute;left:50%;top:52%;width:min(1100px,96vw);aspect-ratio:1100/640;transform:translate(-50%,-50%);perspective:1800px}
+.rig-inner{position:absolute;inset:0;transform-style:preserve-3d}
+
+/* glass waterfall desk: a slab with its leg dropping off the right edge */
+.desk{position:absolute;left:-30%;right:12%;top:79%;height:3.2%;border-radius:0 26px 0 0;
+  background:linear-gradient(180deg,rgba(243,239,226,.22),rgba(30,75,56,.35) 40%,rgba(7,18,13,.55));
+  border-top:1px solid rgba(243,239,226,.45);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 -1px 0 rgba(243,239,226,.08);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.desk-leg{position:absolute;right:12%;top:79%;width:3.2%;height:40%;border-radius:0 26px 0 0;
+  background:linear-gradient(90deg,rgba(7,18,13,.5),rgba(243,239,226,.16) 60%,rgba(243,239,226,.3));
+  border-right:1px solid rgba(243,239,226,.35);transform:translateX(100%)}
+.desk-sheen{position:absolute;left:10%;right:20%;top:79.4%;height:1px;background:linear-gradient(90deg,transparent,rgba(243,239,226,.7),transparent);opacity:.6}
+
+/* laptop */
+.laptop{position:absolute;left:21%;width:58%;bottom:21%;transform-origin:50% 100%}
+.lid{position:relative;padding:1.5% 1.5% 2.6%;border-radius:2.2%/3.4%;
+  background:linear-gradient(180deg,#1b1f1d,#0a0c0b);box-shadow:0 0 0 1px #3a403d,inset 0 0 0 1px rgba(255,255,255,.04)}
+.notch{position:absolute;left:50%;top:0;width:11%;height:2.6%;transform:translateX(-50%);background:#0a0c0b;border-radius:0 0 6px 6px;z-index:3}
+.screen{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:#050b08;container-type:inline-size}
+.base{position:relative;left:-7%;width:114%;height:0;padding-bottom:3.4%;
+  background:linear-gradient(180deg,#6b716e 0%,#3a3f3c 30%,#1a1d1b 70%,#0d0f0e 100%);border-radius:0 0 14px 14px/0 0 60% 60%;
+  box-shadow:0 18px 30px rgba(0,0,0,.55)}
+.base::before{content:"";position:absolute;left:50%;top:0;width:14%;height:28%;transform:translateX(-50%);background:linear-gradient(180deg,#1a1d1b,#3b403d);border-radius:0 0 8px 8px}
+.glow{position:absolute;left:8%;right:8%;bottom:-6%;height:20%;background:radial-gradient(50% 50% at 50% 50%,rgba(230,199,102,.22),transparent 70%);filter:blur(10px);pointer-events:none}
+
+/* ---------- screen content: sized in container units so it scales with the laptop ---------- */
+.ui{position:absolute;inset:0}
+.ui-bar{position:absolute;left:3cqw;right:3cqw;top:2.4cqw;display:flex;justify-content:space-between;font-family:var(--mono);font-size:1.5cqw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,239,226,.7);z-index:4}
+.ui-bar i{font-style:normal;color:var(--brass-2)}
+.ui-bar i::before{content:"";display:inline-block;width:1.1cqw;height:1.1cqw;margin-right:.8cqw;border-radius:50%;background:var(--brass-2);box-shadow:0 0 0 .35cqw rgba(230,199,102,.2);vertical-align:.05cqw}
+.title{position:absolute;left:3cqw;right:3cqw;top:9cqw;z-index:3;font-family:var(--headline);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em;font-size:6.4cqw;color:var(--cream)}
+.title .l1{display:flex;justify-content:space-between}
+.title .l2{display:block;padding-left:15cqw}
+.sub{position:absolute;left:3cqw;top:21cqw;z-index:3;font-family:var(--mono);font-size:1.65cqw;font-weight:800;letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:rgba(243,239,226,.62)}
+.tag{position:absolute;right:3cqw;bottom:2.4cqw;z-index:4;font-family:var(--mono);font-size:1.35cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,226,.5)}
+.scene-name{position:absolute;left:3cqw;bottom:2.4cqw;z-index:4;font-family:var(--mono);font-size:1.5cqw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-2)}
+.shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(5,11,8,.9) 0%,rgba(5,11,8,.55) 34%,rgba(5,11,8,0) 52%)}
+.viz{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.scanline{position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.power{position:absolute;inset:0;z-index:6;background:#050b08;pointer-events:none}
+
+/* svg text styles */
+.viz text{font-family:var(--mono);font-weight:700;fill:rgba(243,239,226,.55);letter-spacing:.08em}
+.viz .lab{font-size:24px;text-transform:uppercase}
+.viz .val{font-family:var(--headline);font-weight:900;fill:var(--cream);letter-spacing:0}
+.viz .node rect{fill:rgba(20,51,38,.85);stroke:rgba(243,239,226,.22);stroke-width:1.5}
+.viz .node.on rect{stroke:var(--brass-2)}
+.viz .node .k{font-size:19px;fill:var(--brass-2)}
+.viz .node .t{font-size:25px;fill:var(--cream)}
+.viz .wire{fill:none;stroke:rgba(230,199,102,.5);stroke-width:2}
+.viz .packet{fill:var(--brass-2)}
+.viz .grid{stroke:rgba(243,239,226,.08);stroke-width:1}
+.viz .line{fill:none;stroke:var(--brass-2);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.viz .base-line{stroke:rgba(243,239,226,.4);stroke-width:2;stroke-dasharray:6 6}
+.viz .bar{fill:var(--brass-2)}
+.viz .row{font-size:23px}
+.viz .row .ts{fill:rgba(243,239,226,.42)}
+.viz .row .ev{fill:var(--brass-2)}
+.viz .row .tx{fill:var(--cream)}
+.viz .tile{fill:rgba(20,51,38,.6);stroke:rgba(243,239,226,.14);stroke-width:1.5}
+
+/* ---------- caption under the stage ---------- */
+.caption{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(16px,3vw,40px) clamp(18px,3vh,30px)}
+.caption .idx{font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-2)}
+.caption p{max-width:44ch;font-size:.95rem;line-height:1.55;color:rgba(243,239,226,.78)}
+.hint{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,239,226,.45)}
+
+@media (max-width:720px){
+  .rig{top:46%;width:150vw}
+  .caption{flex-direction:column;align-items:flex-start;gap:10px}
+  .caption p{font-size:.9rem}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<main class="room">
+  <div class="topbar"><b>Clannco</b><span>Approach &amp; Technology</span></div>
+
+  <div class="rig" aria-hidden="true">
+    <div class="rig-inner">
+      <div class="desk"></div><div class="desk-leg"></div><div class="desk-sheen"></div>
+      <div class="laptop">
+        <div class="glow"></div>
+        <div class="lid">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="ui">
+              <div class="ui-bar"><span>Clannco / OS</span><i>System live</i></div>
+              <svg class="viz" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
+              <div class="shade"></div>
+              <h2 class="title"><span class="l1"><span>Approach</span><span>&amp;</span></span><span class="l2">Technology</span></h2>
+              <p class="sub">Automating the work<br>behind local business</p>
+              <div class="scene-name">01 — Workflow</div>
+              <div class="tag">Sample data</div>
+              <div class="scanline"></div>
+              <div class="power"></div>
+            </div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="caption">
+    <div>
+      <div class="idx">01 / Approach</div>
+      <p>Every enquiry is captured, qualified by AI, logged in your CRM and followed up, while you run the business.</p>
+    </div>
+    <div class="hint">Move your cursor</div>
+  </div>
+</main>
+
+<script src="/assets/js/vendor/gsap-3.13.0.min.js"></script>
+<script src="/assets/js/vendor/SplitText-3.13.0.min.js"></script>
+<script>
+(() => {
+  gsap.registerPlugin(SplitText);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.querySelector('.viz');
+  const el = (tag, attrs = {}, parent = svg, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    parent.appendChild(n);
+    return n;
+  };
+  const group = (id) => el('g', { id, opacity: 0 });
+
+  // ---------- scene A: the workflow, a lead travelling through the system ----------
+  const A = group('sceneA');
+  const nodes = [
+    { x: 250, y: 600, k: '01 · Capture', t: 'WhatsApp enquiry' },
+    { x: 560, y: 830, k: '02 · Qualify', t: 'AI lead score', score: true },
+    { x: 840, y: 600, k: '03 · Record', t: 'CRM contact' },
+    { x: 1120, y: 830, k: '04 · Book', t: 'Booking confirmed' },
+    { x: 1370, y: 570, k: '05 · Follow up', t: 'Reminder sent' },
+  ];
+  const wires = [];
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const a = nodes[i], b = nodes[i + 1], mx = (a.x + b.x) / 2;
+    wires.push(el('path', { class: 'wire', d: `M${a.x} ${a.y} C${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}` }, A));
+  }
+  // outer <g> holds the position; the inner one is what GSAP animates, so its transforms never clobber the placement
+  const nodeEls = nodes.map((n) => {
+    const pos = el('g', { transform: `translate(${n.x - 165} ${n.y - 54})` }, A);
+    const g = el('g', { class: 'node' }, pos);
+    el('rect', { width: 330, height: 108, rx: 10 }, g);
+    el('text', { class: 'k', x: 22, y: 40 }, g, n.k.toUpperCase());
+    n.label = el('text', { class: 't', x: 22, y: 82 }, g, n.t);
+    return g;
+  });
+  const packet = el('circle', { class: 'packet', r: 9, cx: nodes[0].x, cy: nodes[0].y, opacity: 0 }, A);
+  A.insertBefore(packet, A.querySelector('g')); // under the nodes, so it slides behind each card
+
+  // ---------- scene B: the numbers, response time falls while AI-handled enquiries climb ----------
+  const B = group('sceneB');
+  const resp = [240, 205, 170, 96, 42, 14, 5, 2.2, 1.3, 0.9, 0.75, 0.68]; // minutes, weeks 1-12
+  const handled = [38, 52, 61, 74, 88, 97, 112, 126, 131, 148, 163, 171]; // enquiries per week
+  // left panel: line chart
+  const L = { x0: 110, x1: 740, y0: 900, y1: 520 };
+  el('text', { class: 'lab', x: L.x0, y: 488 }, B, 'AVG. RESPONSE TIME · 12 WEEKS');
+  for (let i = 0; i <= 3; i++) el('line', { class: 'grid', x1: L.x0, x2: L.x1, y1: L.y0 - i * (L.y0 - L.y1) / 3, y2: L.y0 - i * (L.y0 - L.y1) / 3 }, B);
+  const lx = (i) => L.x0 + i * (L.x1 - L.x0) / (resp.length - 1);
+  const ly = (v) => L.y0 - (v / 240) * (L.y0 - L.y1);
+  el('line', { class: 'base-line', x1: L.x0, x2: L.x1, y1: ly(240), y2: ly(240) }, B);
+  el('text', { x: L.x1, y: ly(240) - 14, 'text-anchor': 'end', 'font-size': 20 }, B, 'BEFORE · 4 HRS');
+  const linePath = el('path', { class: 'line', d: resp.map((v, i) => `${i ? 'L' : 'M'}${lx(i)} ${ly(v)}`).join(' ') }, B);
+  const endDot = el('circle', { cx: lx(11), cy: ly(resp[11]), r: 8, fill: '#E6C766', stroke: '#050b08', 'stroke-width': 3 }, B);
+  const respVal = el('text', { class: 'val', x: lx(11) - 6, y: ly(resp[11]) - 26, 'text-anchor': 'end', 'font-size': 64 }, B, '41s');
+  // right panel: bar chart, 4px rounded data-ends anchored to the baseline
+  const R = { x0: 880, x1: 1500, y0: 900, y1: 540 };
+  el('text', { class: 'lab', x: R.x0, y: 488 }, B, 'AI-HANDLED ENQUIRIES / WEEK');
+  for (let i = 0; i <= 3; i++) el('line', { class: 'grid', x1: R.x0, x2: R.x1, y1: R.y0 - i * (R.y0 - R.y1) / 3, y2: R.y0 - i * (R.y0 - R.y1) / 3 }, B);
+  const step = (R.x1 - R.x0) / handled.length, bw = step - 14;
+  const bars = handled.map((v, i) => {
+    const h = (v / 180) * (R.y0 - R.y1), x = R.x0 + i * step + 7, y = R.y0 - h, r = 4;
+    return el('path', { class: 'bar', d: `M${x} ${R.y0} V${y + r} Q${x} ${y} ${x + r} ${y} H${x + bw - r} Q${x + bw} ${y} ${x + bw} ${y + r} V${R.y0} Z` }, B);
+  });
+  const barVal = el('text', { class: 'val', x: R.x1, y: R.y0 - (171 / 180) * (R.y0 - R.y1) - 24, 'text-anchor': 'end', 'font-size': 64 }, B, '171');
+
+  // ---------- scene C: the live log, what the system did while nobody was watching ----------
+  const C = group('sceneC');
+  el('text', { class: 'lab', x: 110, y: 488 }, C, 'LIVE ACTIVITY · TODAY');
+  el('text', { class: 'lab', x: 1110, y: 488 }, C, 'THIS WEEK');
+  const log = [
+    ['07:02:14', 'NEW LEAD', 'WhatsApp · "Any Saturday slots?"'],
+    ['07:02:15', 'AI REPLY', '3 open slots sent in 41s'],
+    ['07:03:40', 'SCORED', 'Score 87 · "ready to book"'],
+    ['07:04:02', 'BOOKED', 'Sat 10:30 · calendar + CRM'],
+    ['09:15:00', 'REMINDER', 'Sent 24h before visit'],
+    ['12:48:31', 'REVIEW', 'Google review requested'],
+  ];
+  const rows = log.map(([ts, ev, tx], i) => {
+    const g = el('g', { class: 'row', transform: `translate(110 ${560 + i * 62})` }, C);
+    el('text', { class: 'ts' }, g, ts);
+    el('text', { class: 'ev', x: 145 }, g, ev);
+    el('text', { class: 'tx', x: 290 }, g, tx);
+    return g;
+  });
+  const kpis = [['ENQUIRIES ANSWERED', 1204, ''], ['BOOKINGS MADE', 312, ''], ['HOURS SAVED', 46, 'h']];
+  const kpiVals = kpis.map(([k, , suf], i) => {
+    const y = 520 + i * 135;
+    el('rect', { class: 'tile', x: 1110, y, width: 390, height: 115, rx: 10 }, C);
+    el('text', { class: 'lab', x: 1135, y: y + 38, 'font-size': 20 }, C, k);
+    return el('text', { class: 'val', x: 1135, y: y + 96, 'font-size': 54 }, C, '0' + suf);
+  });
+
+  // ---------- timelines ----------
+  const sceneName = document.querySelector('.scene-name');
+  const label = (text) => () => { sceneName.textContent = text; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  wires.forEach((w) => { const len = w.getTotalLength(); gsap.set(w, { strokeDasharray: len, strokeDashoffset: len }); });
+  const lineLen = linePath.getTotalLength();
+  gsap.set(linePath, { strokeDasharray: lineLen, strokeDashoffset: lineLen });
+
+  function sceneA() {
+    const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+    tl.call(label('01 — Workflow'))
+      .set(nodeEls, { opacity: 0, y: 14 }).set(wires, { strokeDashoffset: (i, w) => w.getTotalLength() })
+      .call(() => { nodeEls.forEach((n) => n.classList.remove('on')); nodes[1].label.textContent = 'AI lead score'; })
+      .to(A, { opacity: 1, duration: 0.4 })
+      .to(nodeEls, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out' }, '<');
+    // the packet rides each wire in turn and lights the node it reaches
+    tl.set(packet, { opacity: 1 });
+    wires.forEach((w, i) => {
+      const len = w.getTotalLength(), p = { t: 0 };
+      tl.call(() => nodeEls[i].classList.add('on'))
+        .to(w, { strokeDashoffset: 0, duration: 0.55 }, '>')
+        .to(p, { t: 1, duration: 0.55, onUpdate: () => { const pt = w.getPointAtLength(p.t * len); packet.setAttribute('cx', pt.x); packet.setAttribute('cy', pt.y); } }, '<');
+      if (i === 0) {
+        const s = { v: 0 };
+        tl.to(s, { v: 87, duration: 0.6, ease: 'power1.out', onUpdate: () => { nodes[1].label.textContent = `Lead score ${Math.round(s.v)}`; } }, '>');
+      }
+    });
+    tl.call(() => nodeEls[nodeEls.length - 1].classList.add('on')).to(packet, { opacity: 0, duration: 0.3 }).to({}, { duration: 1.6 });
+    return tl;
+  }
+
+  function sceneB() {
+    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    const r = { v: 240 * 60 }, b = { v: 0 };
+    const fmt = (s) => (s >= 3600 ? `${(s / 3600).toFixed(1)}h` : s >= 60 ? `${Math.round(s / 60)}m` : `${Math.round(s)}s`);
+    tl.call(label('02 — Results'))
+      .set(linePath, { strokeDashoffset: lineLen }).set(endDot, { scale: 0, transformOrigin: '50% 50%' })
+      .set(bars, { scaleY: 0, transformOrigin: '50% 100%' })
+      .to(B, { opacity: 1, duration: 0.4 })
+      .to(linePath, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, '<0.1')
+      .to(r, { v: 41, duration: 1.6, ease: 'expo.out', onUpdate: () => { respVal.textContent = fmt(r.v); } }, '<')
+      .to(endDot, { scale: 1, duration: 0.4, ease: 'back.out(3)' }, '>-0.2')
+      .to(bars, { scaleY: 1, duration: 0.7, stagger: 0.06, ease: 'power3.out' }, '<-1.2')
+      .to(b, { v: 171, duration: 1.3, onUpdate: () => { barVal.textContent = Math.round(b.v); } }, '<')
+      .to({}, { duration: 2 });
+    return tl;
+  }
+
+  function sceneC() {
+    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    tl.call(label('03 — Live activity'))
+      .set(rows, { opacity: 0, x: -16 })
+      .call(() => kpiVals.forEach((v, i) => { v.textContent = '0' + kpis[i][2]; }))
+      .to(C, { opacity: 1, duration: 0.4 })
+      .to(rows, { opacity: 1, x: 0, duration: 0.4, stagger: 0.32 }, '<0.1');
+    kpis.forEach(([, target, suf], i) => {
+      const o = { v: 0 };
+      tl.to(o, { v: target, duration: 1.4, ease: 'power2.out', onUpdate: () => { kpiVals[i].textContent = Math.round(o.v).toLocaleString('en') + suf; } }, i ? '<0.15' : 0.4);
+    });
+    tl.to({}, { duration: 2.2 });
+    return tl;
+  }
+
+  const loop = gsap.timeline({ repeat: -1, paused: true });
+  loop.add(sceneA()).to(A, { opacity: 0, duration: 0.45 })
+      .add(sceneB()).to(B, { opacity: 0, duration: 0.45 })
+      .add(sceneC()).to(C, { opacity: 0, duration: 0.45 });
+
+  // ---------- intro: the rig settles, the screen powers on, the title types in ----------
+  const split = new SplitText('.title span span, .title .l2', { type: 'chars' });
+  if (reduce) {
+    gsap.set('.power', { opacity: 0 });
+    // a single, fully drawn frame instead of the loop
+    gsap.set(B, { opacity: 1 }); gsap.set(linePath, { strokeDashoffset: 0 });
+    sceneName.textContent = '02 — Results';
+    return;
+  }
+  const intro = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => loop.play() });
+  intro.from('.desk, .desk-leg, .desk-sheen', { xPercent: 12, opacity: 0, duration: 1.2 })
+       .from('.laptop', { y: 60, opacity: 0, duration: 1.1 }, '<0.2')
+       .to('.power', { opacity: 0, duration: 0.5, ease: 'power1.in' }, '-=0.2')
+       .fromTo('.screen', { filter: 'brightness(2.2)' }, { filter: 'brightness(1)', duration: 0.7 }, '<')
+       .from(split.chars, { yPercent: 110, opacity: 0, duration: 0.6, stagger: 0.025 }, '<0.1')
+       .from('.sub, .ui-bar, .tag, .scene-name', { opacity: 0, duration: 0.6, stagger: 0.06 }, '<0.3')
+       .from('.caption > *', { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, '<');
+
+  // ---------- cursor tilt (fine pointers only) ----------
+  if (matchMedia('(pointer: fine)').matches) {
+    const rx = gsap.quickTo('.rig-inner', 'rotationX', { duration: 0.9, ease: 'power3.out' });
+    const ry = gsap.quickTo('.rig-inner', 'rotationY', { duration: 0.9, ease: 'power3.out' });
+    addEventListener('pointermove', (e) => {
+      ry((e.clientX / innerWidth - 0.5) * 8);
+      rx((e.clientY / innerHeight - 0.5) * -5);
+    });
+  }
+})();
+</script>
+</body>
+</html>

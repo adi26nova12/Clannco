@@ -8,7 +8,6 @@ import { gsap } from './gsap-setup.js';
 import { $$, MQ } from './env.js';
 import { directorFocus, directorRefresh } from './stage-director.js';
 
-const pad = (n) => String(n).padStart(2, '0');
 const TYPING_PAUSE = 650; // ms after the last keystroke before the next field comes up
 
 export function initFormConsoles({ signal } = {}) {
@@ -65,7 +64,7 @@ function initConsole(form, signal) {
       if (isRequired(f) && filled(f)) done++;
     });
     rail.style.setProperty('--p', (done / (required.length || 1)).toFixed(3));
-    count.textContent = `${pad(done)}/${pad(required.length)}`;
+    count.textContent = `${done} of ${required.length}`;
     const isReady = ready();
     form.classList.toggle('is-ready', isReady);
     if (isReady && submit.classList.contains('is-pending')) {
