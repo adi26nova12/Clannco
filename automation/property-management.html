@@ -49,702 +49,272 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&family=Barlow+Condensed:wght@700;900&family=JetBrains+Mono:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/clannco.css">
-<link rel="stylesheet" href="/assets/css/vertical.css" data-page-css>
-<link rel="stylesheet" href="/assets/css/motion.css">
-<link rel="stylesheet" href="/assets/css/os.css">
-<link rel="modulepreload" href="/assets/js/app.js">
-<link rel="modulepreload" href="/assets/js/core/ui.js">
-<link rel="modulepreload" href="/assets/js/core/env.js">
-<link rel="modulepreload" href="/assets/js/core/main.js">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-v2.css">
+<link rel="modulepreload" href="/assets/js/home/page.js">
+<link rel="modulepreload" href="/assets/js/home/sections.js">
+<link rel="modulepreload" href="/assets/js/home/trail.js">
 <link rel="modulepreload" href="/assets/js/core/gsap-setup.js">
-<link rel="modulepreload" href="/assets/js/core/config.js">
 <link rel="modulepreload" href="/assets/js/core/scroll.js">
-<link rel="modulepreload" href="/assets/js/core/motion.js">
-<link rel="modulepreload" href="/assets/js/core/pointer.js">
-<link rel="modulepreload" href="/assets/js/core/intro.js">
-<link rel="modulepreload" href="/assets/js/scenes/network.js">
-<link rel="modulepreload" href="/assets/js/scenes/morph.js">
-<link rel="modulepreload" href="/assets/js/core/transitions.js">
-<link rel="modulepreload" href="/assets/js/core/hud.js">
-<link rel="modulepreload" href="/assets/js/core/stage-director.js">
-<link rel="modulepreload" href="/assets/js/core/sections.js">
+<link rel="modulepreload" href="/assets/js/core/env.js">
 <script>
-  document.documentElement.classList.add('has-js', 'hero-wait');
-  // Repeat visits in a session skip the preloader; decided before first paint so it never flashes.
-  try { if (sessionStorage.getItem('clannco:intro-seen') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}
-  // If the motion system never reports ready, fall back to plain, fully visible static content.
+  document.documentElement.classList.add('js');
+  // If the script never reports ready, show the plain, fully visible page.
   window.addEventListener('load', function () {
-    setTimeout(function () {
-      if (window.__clanncoReady) return;
-      document.documentElement.classList.remove('has-js');
-      var p = document.getElementById('preloader');
-      if (p) p.classList.add('done');
-    }, 3000);
+    setTimeout(function () { if (!window.__clanncoReady) document.documentElement.classList.remove('js'); }, 3000);
   });
 </script>
 </head>
-<body data-page="vertical" data-barba="wrapper">
+<body>
+<a class="skip" href="#services">Skip to content</a>
 
-<!-- PRELOADER -->
-<div class="preloader" id="preloader">
-  <div class="pre-inner">
-    <div class="pre-logo">
-      <svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true">
-        <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-          <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-          <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-          <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-          <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-          <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-        </g>
-      </svg>
-    </div>
-    <div class="pre-word">Clann<b>co</b></div>
-    <div class="pre-bar"><i></i></div>
-    <div class="pre-count">00</div>
+<header class="nv">
+  <a href="/" class="nv-logo" aria-label="Clannco home"><svg class="logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/><path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/><circle class="logo-pin-fill" cx="540" cy="478" r="62"/><path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/><path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/></svg><span>Clannco</span></a>
+  <div class="nv-right">
+    <a href="#contact" class="nv-a">Book a call</a>
+    <button class="nv-menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
   </div>
-</div>
+</header>
 
-
-<div data-barba="container" data-barba-namespace="vertical">
-<nav class="nav" id="nav">
-  <a href="/" class="logo">
-    <span class="logo-mark">
-      <svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">
-        <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-          <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-          <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-          <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-          <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-          <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-        </g>
-      </svg>
-    </span>
-    Clannco
-  </a>
-  <div class="nav-links">
-    <a href="/" data-i18n="nav_home">Home</a>
-    <a href="/#system" data-i18n="nav_services">Services</a>
-    <a href="/#pricing" data-i18n="nav_pricing">Pricing</a>
-    <div class="nav-dropdown" id="navAutoDropdown">
-      <button class="nav-drop-btn" id="navAutoBtn" type="button" aria-haspopup="true" aria-expanded="false">
-        <span data-i18n="nav_automation">Automation</span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="nav-drop-menu" id="navAutoMenu" role="menu">
-        <a href="/automation/" role="menuitem"><b>All Automation</b><span>Everything we build ↗</span></a>
-        <a href="/automation/real-estate" role="menuitem">Real Estate Acquisitions<span>Deal sourcing, scoring, CRM</span></a>
-        <a href="/automation/property-management" role="menuitem">Property Management<span>Tenants, maintenance, renewals</span></a>
-        <a href="/automation/title-companies" role="menuitem">Title Companies<span>Status, documents, closings</span></a>
-        <a href="/automation/real-estate-investors" role="menuitem">Real Estate Investors<span>Deal flow, market intel</span></a>
-        <a href="/automation/professional-services" role="menuitem">Professional Services<span>Intake, scheduling, CRM</span></a>
-        <a href="/automation/agencies" role="menuitem">Agencies<span>Reporting, routing, onboarding</span></a>
-      </div>
-    </div>
+<nav class="mn" id="menu" aria-label="Main">
+  <div class="mn-main">
+    <a href="/automation/">Automation</a>
+    <a href="/#segments">Segments</a>
+    <a href="/#work">Work</a>
+    <a href="/#system">Growth systems</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/#faq">FAQ</a>
+    <a href="#contact">Contact</a>
   </div>
-  <div class="nav-cluster">
-    <a href="#contact" class="btn btn-ghost magnetic"><span class="btn-label" data-i18n="nav_cta">Get started</span></a>
+  <div class="mn-side">
+    <span class="label b">Automation by industry</span>
+    <a href="/automation/real-estate">Real Estate Acquisitions<span>Deal sourcing, scoring, CRM</span></a>
+    <a href="/automation/property-management">Property Management<span>Tenants, maintenance, renewals</span></a>
+    <a href="/automation/title-companies">Title Companies<span>Status, documents, closings</span></a>
+    <a href="/automation/real-estate-investors">Real Estate Investors<span>Deal flow, market intel</span></a>
+    <a href="/automation/professional-services">Professional Services<span>Intake, scheduling, CRM</span></a>
+    <a href="/automation/agencies">Agencies<span>Reporting, routing, onboarding</span></a>
   </div>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/" data-i18n="nav_home">Home</a>
-  <a href="/#system" data-i18n="nav_services">Services</a>
-  <a href="/#pricing" data-i18n="nav_pricing">Pricing</a>
-  <div class="mobile-drop" id="mobileAutoDrop">
-    <button class="mobile-drop-btn" id="mobileAutoBtn" type="button" aria-expanded="false">
-      <span data-i18n="nav_automation_arrow">Automation ↗</span>
-      <svg class="mchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
-    <div class="mobile-drop-menu" id="mobileAutoMenu">
-      <a href="/automation/">All Automation</a>
-      <a href="/automation/real-estate">Real Estate Acquisitions</a>
-      <a href="/automation/property-management">Property Management</a>
-      <a href="/automation/title-companies">Title Companies</a>
-      <a href="/automation/real-estate-investors">Real Estate Investors</a>
-      <a href="/automation/professional-services">Professional Services</a>
-      <a href="/automation/agencies">Agencies</a>
-    </div>
-  </div>
-  <a href="#contact" data-i18n="nav_cta">Get started</a>
-</div>
-
-<main>
-
-  <!-- HERO -->
-  <section class="hero">
-    <canvas class="bg3d" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
-    <div class="container hero-inner">
-      <div class="hero-copy reveal">
-        <div class="hero-tag"><span></span> Property Management · Available now</div>
-        <h1 class="display">
-          <span class="hl hl-1">Stop chasing tenants.</span>
-          <span class="hl hl-2"><span class="outline">Let the system</span></span>
-          <span class="hl hl-3"><span class="brass">handle it.</span></span>
-        </h1>
-        <div class="hero-panel">
-          <p class="hero-lead">
-            Tenant intake, maintenance triage, lease renewals, and owner reports — running automatically in the background while your team focuses on the properties that actually need a human. Built and run by Clannco for property management companies.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary magnetic">Automate my portfolio</a>
-            <a href="#services" class="btn btn-ghost">See what we build</a>
-          </div>
-          <p class="hero-note">Built around your existing PM software · Weekly owner reports · No tech skills needed</p>
-        </div>
-      </div>
-      <div class="chat-card reveal">
-        <div class="chat-inner">
-          <div class="chat-header">
-            <div class="chat-avatar">AI</div>
-            <div>
-              <div class="chat-name">Clannco Intelligence</div>
-              <div class="chat-status">Watching every unit · always on</div>
-            </div>
-            <div class="online-dot" style="margin-left:auto"></div>
-          </div>
-          <div class="chat-msgs">
-            <div class="msg">
-              <div class="bubble bubble-user">New maintenance request: Unit 4B — leaking faucet, tenant reported photos</div>
-              <span class="msg-time">09:14</span>
-            </div>
-            <div class="msg user">
-              <div class="bubble bubble-bot">Vendor auto-assigned · urgency score 9.1/10 · available this afternoon ✓</div>
-              <span class="msg-time">09:14</span>
-            </div>
-            <div class="msg">
-              <div class="bubble bubble-user">Data confidence: Verified — lease terms + tenant profile cross-checked</div>
-              <span class="msg-time">09:15</span>
-            </div>
-            <div class="typing-row">
-              <div class="typing-bubble">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-          <div class="chat-badge">
-            ⚡ Synced to your PM software automatically · Ranked by urgency
-          </div>
-        </div>
-      </div>
+<main id="top">
+  <!-- HERO: this industry's panel from the homepage -->
+  <section class="sg-panel vp-hero alt">
+    <div class="sg-in th-hero" data-obj="keys" data-flow="Tenant message|Triage|Work order|Vendor booked|Renewal"></div>
+    <div class="sg-cap">
+      <span class="label b">Property Management</span>
+      <h1 class="h-l"><span>Stop chasing tenants.</span> <span>Let the system</span> <span class="y">handle it.</span></h1>
+      <p>Tenant intake, maintenance triage, renewals and owner reports — running in the background while your team handles what needs a human.</p>
+      <div class="btn-row"><a class="btn" href="#contact">Automate my portfolio ↗</a><a class="btn ghost" href="#services">See what we build</a></div>
+      <span class="vp-note">Built around your existing PM software · Weekly owner reports · No tech skills needed</span>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Tenant intake <b>↗</b></span><span>Maintenance triage <b>↗</b></span><span>Lease renewals <b>↗</b></span><span>Owner reports <b>↗</b></span><span>Vendor coordination <b>↗</b></span><span>Follow-up sequences <b>↗</b></span><span>Weekly reports <b>↗</b></span><span>Portfolio dashboards <b>↗</b></span><span>Tenant screening <b>↗</b></span>
-      <span>Tenant intake <b>↗</b></span><span>Maintenance triage <b>↗</b></span><span>Lease renewals <b>↗</b></span><span>Owner reports <b>↗</b></span><span>Vendor coordination <b>↗</b></span><span>Follow-up sequences <b>↗</b></span><span>Weekly reports <b>↗</b></span><span>Portfolio dashboards <b>↗</b></span><span>Tenant screening <b>↗</b></span>
-    </div>
-  </div>
-
-  <!-- MORPHING 3D SHOWCASE -->
-  <section class="morph-stage" aria-label="What we automate for property management">
-    <div class="morph-sticky">
-      <canvas class="morph-canvas" aria-hidden="true"></canvas>
-      <div class="morph-head">
-        <div class="eyebrow">What we automate</div>
+  <!-- WHY -->
+  <section class="sec" id="why">
+    <div class="wrap vw">
+      <div>
+        <span class="label b">Why Clannco</span>
+        <h2 class="h-l" data-split>You're not paying for automation. <em class="g">You're paying to get your time back</em> — and we don't stop building until you do.</h2>
+        <p class="lede" data-rv>We don't walk away after launch. We monitor, fix and keep improving — your ROI is what we're paid for.</p>
       </div>
-      <div class="morph-captions">
-        <article class="morph-cap is-active">
-          <div class="morph-kicker">01 — Tenant intake</div>
-          <h2 class="display">Never miss a request again.</h2>
-          <p class="lead">Maintenance requests, applications, and tenant messages get logged and routed automatically — no one has to go digging through email or texts.</p>
-        </article>
-        <article class="morph-cap">
-          <div class="morph-kicker">02 — Maintenance triage</div>
-          <h2 class="display">Know which requests are urgent.</h2>
-          <p class="lead">Every request gets scored on urgency before anyone picks up the phone, so your team spends time on the issues that actually need it today.</p>
-        </article>
-        <article class="morph-cap">
-          <div class="morph-kicker">03 — Lease automation</div>
-          <h2 class="display">Every unit, tracked in one place.</h2>
-          <p class="lead">No more updating three spreadsheets. Leases, tenants, and maintenance stages sync automatically into a system your team actually keeps clean.</p>
-        </article>
-        <article class="morph-cap">
-          <div class="morph-kicker">04 — Outreach & follow-up</div>
-          <h2 class="display">No lead ever goes cold by accident.</h2>
-          <p class="lead">Follow-up sequences run on autopilot until a seller responds, opts out, or your team steps in — nothing sits untouched.</p>
-        </article>
-        <article class="morph-cap">
-          <div class="morph-kicker">05 — Market intelligence</div>
-          <h2 class="display">Intelligence, delivered — not dug for.</h2>
-          <p class="lead">Weekly reports on market movement, comparable deals, and target activity land in your inbox without anyone building a spreadsheet.</p>
-        </article>
-        <article class="morph-cap">
-          <div class="morph-kicker">06 — Reporting</div>
-          <h2 class="display">One dashboard. Always current.</h2>
-          <p class="lead">Pipeline health, deal stages, and team activity in one view — updated automatically, not manually pulled together before a meeting.</p>
-        </article>
+      <div class="vc" data-rv>
+          <div class="vc-top"><b>Clannco Intelligence</b><span class="label">Sample</span></div>
+          <div class="vc-chat"><p>New maintenance request: Unit 4B — leaking faucet, tenant reported photos</p><p class="bot">Vendor auto-assigned · urgency score 9.1/10 · available this afternoon ✓</p><p>Data confidence: Verified — lease terms + tenant profile cross-checked</p></div>
+          <p class="vc-note">Synced to your PM software automatically · Ranked by urgency</p>
       </div>
-      <div class="morph-steps">
-        <button class="morph-step is-active" type="button" data-i="0">01</button>
-        <button class="morph-step" type="button" data-i="1">02</button>
-        <button class="morph-step" type="button" data-i="2">03</button>
-        <button class="morph-step" type="button" data-i="3">04</button>
-        <button class="morph-step" type="button" data-i="4">05</button>
-        <button class="morph-step" type="button" data-i="5">06</button>
-      </div>
-      <div class="morph-hint">Scroll to explore ↓</div>
+      <div class="badges" data-rv><span>Tenant intake</span><span>Maintenance triage</span><span>Lease renewals</span><span>Owner reports</span><span>Vendor coordination</span><span>Follow-up sequences</span><span>Weekly reports</span><span>Portfolio dashboards</span><span>Tenant screening</span></div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <div class="services-intro container" id="services">
-    <div class="services-intro-head reveal">
-      <div class="eyebrow">What we build</div>
-      <h2 class="display">Six systems. One portfolio. Nothing falls through.</h2>
-      <p class="lead">Every system below plugs into how your team already works — synced with your existing PM software, tested before going live, and handed over ready to run. You don't need to be technical. You just need requests and renewals to stop slipping through the cracks.</p>
+  <!-- SYSTEMS -->
+  <section class="sec" id="services">
+    <div class="wrap sec-head">
+      <span class="label b">What we build</span>
+      <h2 class="h-l" data-split>Six systems. One portfolio. <em class="y">Nothing falls through.</em></h2>
+      <p class="lede" data-rv>Every system plugs into your PM software, is tested before launch and handed over ready to run. No technical skills needed.</p>
     </div>
-  </div>
-
-  <!-- SERVICE 1: Deal Sourcing -->
-  <div class="svc-block section" id="sourcing">
-    <div class="container svc-grid">
-      <div class="svc-copy reveal">
-        <div class="svc-label">Service 01</div>
-        <h2 class="display">Never miss a request again.</h2>
-        <p>Right now, someone on your team is manually checking email, texts, and portals for tenant requests. We replace that with a system that scans continuously and only surfaces what actually needs attention.</p>
-        <div class="feature-list">
-          <div class="feature-item">Logs maintenance requests, applications, and tenant messages automatically</div>
-          <div class="feature-item">Flags urgent-signal requests — safety issues, repeat complaints, lease violations</div>
-          <div class="feature-item">Every request labeled by data confidence — Verified, Modeled, or Unconfirmed — so you know what to trust</div>
-          <div class="feature-item">New requests land directly in your PM software, not in someone's inbox</div>
+    <div class="wrap">
+      <article class="vs" id="sourcing">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Never miss a request again.</h3>
+          <p class="lede">Stop checking email, texts and portals by hand. The system scans continuously and surfaces only what needs attention.</p>
+          <ul><li>Logs maintenance requests, applications, and tenant messages automatically</li><li>Flags urgent-signal requests — safety issues, repeat complaints, lease violations</li><li>Every request labeled by data confidence — Verified, Modeled, or Unconfirmed — so you know what to trust</li><li>New requests land directly in your PM software, not in someone's inbox</li></ul>
         </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Request Feed</div>
-            <div class="live-pill">Live</div>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="step-num">01</div>System scans email, texts & portals continuously</div>
-            <div class="flow-step"><div class="step-num">02</div>Requests checked against urgency criteria</div>
-            <div class="flow-step"><div class="step-num">03</div>Confidence-labeled and added to your queue</div>
-            <div class="flow-step"><div class="step-num">04</div>Your team reviews only what's worth their time</div>
-          </div>
-          <div class="platform-chips">
-            <div class="platform-chip">Email & texts</div>
-            <div class="platform-chip">Tenant portals</div>
-            <div class="platform-chip">Maintenance signals</div>
-            <div class="platform-chip">24/7</div>
-          </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Request Feed</b><span class="label">Sample · Live</span></div>
+          <ul class="vc-list"><li><i>→</i><span>System scans email, texts &amp; portals continuously</span></li><li><i>→</i><span>Requests checked against urgency criteria</span></li><li><i>→</i><span>Confidence-labeled and added to your queue</span></li><li><i>→</i><span>Your team reviews only what's worth their time</span></li></ul>
+          <div class="chips"><span>Email &amp; texts</span><span>Tenant portals</span><span>Maintenance signals</span><span>24/7</span></div>
         </div>
-      </div>
+      </article>
+      <article class="vs" id="scoring">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Know which requests are urgent.</h3>
+          <p class="lede">Every request scored on safety risk, tenure and unit history before your team spends a minute on it.</p>
+          <ul><li>Every request scored on urgency against your response criteria</li><li>Ranks requests so your best techs spend time on the most urgent units</li><li>Scoring logic is fully visible — never a black box you have to trust blindly</li><li>Re-scores automatically as new data comes in</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Urgency Scores</b><span class="label">Sample · This week</span></div>
+          <ul class="vc-list"><li><i>HOT</i><span>Unit 4B — 9.1 urgency score · active leak</span></li><li><i>WARM</i><span>Unit 12A — 6.0 urgency score · needs follow-up</span></li><li><i>COLD</i><span>Unit 7C — 2.4 urgency score · low priority</span></li><li><i>NEW</i><span>9 requests scored automatically overnight</span></li></ul>
+          <div class="chips"><span>Urgency scoring</span><span>Auto re-rank</span><span>Transparent logic</span></div>
+        </div>
+      </article>
+      <article class="vs" id="crm">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Every unit, tracked in one place.</h3>
+          <p class="lede">Bad data wastes time. We keep your PM software clean automatically and connect it to the tools you already use.</p>
+          <ul><li>Leases, tenants, and maintenance stages sync automatically — no manual re-entry</li><li>Connects to your existing PM software instead of replacing it</li><li>Links to your Zapier account so your current automations keep running</li><li>Duplicate and stale-data cleanup runs on a schedule, not "whenever someone gets to it"</li><li>A simplified interface for your team if your current PM software is more than they need day-to-day</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Portfolio Sync</b><span class="label">Sample · Connected</span></div>
+          <ul class="vc-list"><li><i>→</i><span>Your team logs into one simple screen</span></li><li><i>→</i><span>Data syncs to your existing PM software automatically</span></li><li><i>→</i><span>Zapier triggers fire your other connected apps</span></li><li><i>→</i><span>Duplicate &amp; stale records cleaned on schedule</span></li></ul>
+          <div class="chips"><span>Zapier-ready</span><span>Any PM software</span><span>Custom interface</span><span>Real-time sync</span></div>
+        </div>
+      </article>
+      <article class="vs" id="outreach">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">No tenant ever goes unanswered.</h3>
+          <p class="lede">Sequences keep following up on every request until it's resolved or your team steps in.</p>
+          <ul><li>Automated follow-up sequences across call, SMS, and email</li><li>Escalates to your team the moment a tenant flags something urgent</li><li>Cadence and messaging built around your process, not a generic template</li><li>Every touch logged back to the unit record automatically</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Follow-up Queue</b><span class="label">Sample · Active</span></div>
+          <ul class="vc-list"><li><i>F/U</i><span>Tenant at Unit 12A — day 3 follow-up sent</span></li><li><i>HOT</i><span>Tenant replied — escalated to your team now</span></li><li><i>WIN</i><span>Unit 7C — repair confirmed after sequence</span></li></ul>
+          <div class="chips"><span>Call</span><span>SMS</span><span>Email</span><span>Auto-escalation</span></div>
+        </div>
+      </article>
+      <article class="vs" id="intel">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Owner reports, delivered — not dug for.</h3>
+          <p class="lede">Owner reports built and delivered automatically from your live data.</p>
+          <ul><li>Weekly reports on occupancy, maintenance activity, and renewal status</li><li>Every figure labeled by confidence — Verified, Modeled, or Unconfirmed</li><li>Built around the properties and owners you actually manage for</li><li>Delivered on your schedule — no one has to remember to ask for it</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Weekly Report</b><span class="label">Sample · Monday</span></div>
+          <ul class="vc-list"><li><i>★</i><span>Portfolio activity compiled overnight Sunday</span></li><li><i>★</i><span>Occupancy &amp; renewals cross-checked for confidence</span></li><li><i>★</i><span>Report delivered to owner inboxes every Monday</span></li></ul>
+          <div class="chips"><span>Weekly cadence</span><span>Confidence-labeled</span><span>Custom portfolios</span></div>
+        </div>
+      </article>
+      <article class="vs" id="reporting">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">One dashboard. <em class="y">Always current.</em></h3>
+          <p class="lede">Occupancy, maintenance and team activity on one always-current dashboard.</p>
+          <ul><li>Live view of occupancy, open requests, and team activity</li><li>A simple, custom interface your team can actually use day-to-day — no enterprise CRM training required</li><li>Built around how your operations actually run, not a generic template</li><li>One dashboard your whole team trusts, updated automatically</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Portfolio Dashboard</b><span class="label">Sample · Live</span></div>
+          <ul class="vc-list"><li><i>→</i><span>All portfolio activity feeds in automatically</span></li><li><i>→</i><span>Stages and ownership update in real time</span></li><li><i>→</i><span>Your team sees one current view — always</span></li></ul>
+          <div class="chips"><span>Real-time</span><span>Custom interface</span><span>Team-wide view</span></div>
+        </div>
+      </article>
     </div>
-  </div>
-
-  <!-- SERVICE 2: Lead Scoring -->
-  <div class="svc-block section" id="scoring">
-    <div class="container svc-grid flip">
-      <div class="svc-copy reveal">
-        <div class="svc-label">Service 02</div>
-        <h2 class="display">Know which requests are urgent.</h2>
-        <p>Not every request needs a same-day dispatch. We score every request on urgency — safety risk, tenant tenure, unit history — before your team spends a single minute on it.</p>
-        <div class="feature-list">
-          <div class="feature-item">Every request scored on urgency against your response criteria</div>
-          <div class="feature-item">Ranks requests so your best techs spend time on the most urgent units</div>
-          <div class="feature-item">Scoring logic is fully visible — never a black box you have to trust blindly</div>
-          <div class="feature-item">Re-scores automatically as new data comes in</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Urgency Scores</div>
-            <div class="live-pill">This week</div>
-          </div>
-          <div class="lead-msgs">
-            <div class="lead-msg"><div class="lead-icon">HOT</div>Unit 4B — 9.1 urgency score · active leak</div>
-            <div class="lead-msg"><div class="lead-icon">WARM</div>Unit 12A — 6.0 urgency score · needs follow-up</div>
-            <div class="lead-msg"><div class="lead-icon">COLD</div>Unit 7C — 2.4 urgency score · low priority</div>
-            <div class="lead-msg"><div class="lead-icon">NEW</div>9 requests scored automatically overnight</div>
-          </div>
-          <div class="platform-chips" style="margin-top:auto">
-            <div class="platform-chip">Urgency scoring</div>
-            <div class="platform-chip">Auto re-rank</div>
-            <div class="platform-chip">Transparent logic</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 3: CRM Automation & Hygiene -->
-  <div class="svc-block section" id="crm">
-    <div class="container svc-grid">
-      <div class="svc-copy reveal">
-        <div class="svc-label">Service 03</div>
-        <h2 class="display">Every unit, tracked in one place.</h2>
-        <p>Most property managers lose time to bad data, not bad decisions — duplicate tenant records, stale lease dates, three spreadsheets that don't agree. We keep your PM software clean automatically and connect it to whatever else your team already uses.</p>
-        <div class="feature-list">
-          <div class="feature-item">Leases, tenants, and maintenance stages sync automatically — no manual re-entry</div>
-          <div class="feature-item">Connects to your existing PM software instead of replacing it</div>
-          <div class="feature-item">Links to your Zapier account so your current automations keep running</div>
-          <div class="feature-item">Duplicate and stale-data cleanup runs on a schedule, not "whenever someone gets to it"</div>
-          <div class="feature-item">A simplified interface for your team if your current PM software is more than they need day-to-day</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Portfolio Sync</div>
-            <div class="live-pill">Connected</div>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="step-num">01</div>Your team logs into one simple screen</div>
-            <div class="flow-step"><div class="step-num">02</div>Data syncs to your existing PM software automatically</div>
-            <div class="flow-step"><div class="step-num">03</div>Zapier triggers fire your other connected apps</div>
-            <div class="flow-step"><div class="step-num">04</div>Duplicate & stale records cleaned on schedule</div>
-          </div>
-          <div class="platform-chips">
-            <div class="platform-chip">Zapier-ready</div>
-            <div class="platform-chip">Any PM software</div>
-            <div class="platform-chip">Custom interface</div>
-            <div class="platform-chip">Real-time sync</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 4: Outreach & Follow-up -->
-  <div class="svc-block section" id="outreach">
-    <div class="container svc-grid flip">
-      <div class="svc-copy reveal">
-        <div class="svc-label">Service 04</div>
-        <h2 class="display">No tenant ever goes unanswered.</h2>
-        <p>A tenant who doesn't hear back on the first message isn't a resolved case — they're a follow-up that didn't happen. Our sequences keep working a request until it's resolved, confirmed, or your team steps in personally.</p>
-        <div class="feature-list">
-          <div class="feature-item">Automated follow-up sequences across call, SMS, and email</div>
-          <div class="feature-item">Escalates to your team the moment a tenant flags something urgent</div>
-          <div class="feature-item">Cadence and messaging built around your process, not a generic template</div>
-          <div class="feature-item">Every touch logged back to the unit record automatically</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Follow-up Queue</div>
-            <div class="live-pill">Active</div>
-          </div>
-          <div class="lead-msgs">
-            <div class="lead-msg"><div class="lead-icon">F/U</div>Tenant at Unit 12A — day 3 follow-up sent</div>
-            <div class="lead-msg"><div class="lead-icon">HOT</div>Tenant replied — escalated to your team now</div>
-            <div class="lead-msg"><div class="lead-icon">WIN</div>Unit 7C — repair confirmed after sequence</div>
-          </div>
-          <div class="platform-chips" style="margin-top:auto">
-            <div class="platform-chip">Call</div>
-            <div class="platform-chip">SMS</div>
-            <div class="platform-chip">Email</div>
-            <div class="platform-chip">Auto-escalation</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 5: Market Intelligence -->
-  <div class="svc-block section" id="intel">
-    <div class="container svc-grid">
-      <div class="svc-copy reveal">
-        <div class="svc-label">Service 05</div>
-        <h2 class="display">Owner reports, delivered — not dug for.</h2>
-        <p>No one on your team should be spending their Friday afternoon building an owner report by hand. We deliver it automatically, built from the same data your operations depend on.</p>
-        <div class="feature-list">
-          <div class="feature-item">Weekly reports on occupancy, maintenance activity, and renewal status</div>
-          <div class="feature-item">Every figure labeled by confidence — Verified, Modeled, or Unconfirmed</div>
-          <div class="feature-item">Built around the properties and owners you actually manage for</div>
-          <div class="feature-item">Delivered on your schedule — no one has to remember to ask for it</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Weekly Report</div>
-            <div class="live-pill">Monday</div>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="step-num">★</div>Portfolio activity compiled overnight Sunday</div>
-            <div class="flow-step"><div class="step-num">★</div>Occupancy & renewals cross-checked for confidence</div>
-            <div class="flow-step"><div class="step-num">★</div>Report delivered to owner inboxes every Monday</div>
-          </div>
-          <div class="platform-chips" style="margin-top:auto">
-            <div class="platform-chip">Weekly cadence</div>
-            <div class="platform-chip">Confidence-labeled</div>
-            <div class="platform-chip">Custom portfolios</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 6: Reporting & Custom CRM Interface -->
-  <div class="svc-block section" id="reporting">
-    <div class="container svc-grid flip">
-      <div class="svc-copy reveal">
-        <div class="svc-label">Service 06</div>
-        <h2 class="display">One dashboard. Always current.</h2>
-        <p>Occupancy, maintenance status, and team activity shouldn't require pulling three reports together before a meeting. We build a simple dashboard — and a simplified interface, if your team needs one — that's always up to date.</p>
-        <div class="feature-list">
-          <div class="feature-item">Live view of occupancy, open requests, and team activity</div>
-          <div class="feature-item">A simple, custom interface your team can actually use day-to-day — no enterprise CRM training required</div>
-          <div class="feature-item">Built around how your operations actually run, not a generic template</div>
-          <div class="feature-item">One dashboard your whole team trusts, updated automatically</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Portfolio Dashboard</div>
-            <div class="live-pill">Live</div>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="step-num">01</div>All portfolio activity feeds in automatically</div>
-            <div class="flow-step"><div class="step-num">02</div>Stages and ownership update in real time</div>
-            <div class="flow-step"><div class="step-num">03</div>Your team sees one current view — always</div>
-          </div>
-          <div class="platform-chips" style="margin-top:auto">
-            <div class="platform-chip">Real-time</div>
-            <div class="platform-chip">Custom interface</div>
-            <div class="platform-chip">Team-wide view</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DIFFERENTIATION STATEMENT -->
-  <div class="section statement">
-    <div class="container reveal">
-      <div class="eyebrow">Why Clannco</div>
-      <h2 class="display">You're not paying for automation.<br>You're paying to get your time back —<br>and we don't stop building until you do.</h2>
-      <p class="lead">No handoff, no walking away after launch. We monitor how the system performs, fix what doesn't work, and keep improving it — because your ROI is what we're actually being paid for.</p>
-    </div>
-  </div>
+  </section>
 
   <!-- PRICING -->
-  <section class="pricing-section" id="pricing">
-    <div class="container">
-      <div class="pricing-head reveal">
-        <div class="eyebrow">Pricing</div>
-        <h2 class="display">Scoped to your portfolio. Not a template.</h2>
-        <p class="lead">Every engagement is scoped around what your property operations actually need — start with one workflow, or the full system. Tell us where the manual work is heaviest and we'll come back with a clear proposal, timeline, and cost.</p>
+  <section class="sec" id="pricing">
+    <div class="wrap sec-head">
+      <span class="label b">Pricing</span>
+      <h2 class="h-l" data-split>Scoped to your portfolio. <em class="g">Not a template.</em></h2>
+      <p class="lede" data-rv>Start with one workflow or the full system. Tell us where the manual work is heaviest and we'll send a clear proposal, timeline and cost.</p>
+    </div>
+    <div class="wrap">
+      <div class="gaps" style="margin-top:0">
+        <article class="gap" data-rv><h3>Tenant Intake &amp; Triage</h3><p>Continuous request scanning, urgency scoring, and routing — delivered straight to your PM software.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Tenant Intake &amp; Triage">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Lease &amp; Tenant Automation</h3><p>Leases, tenants, and maintenance stages synced automatically, connected to your existing tools and Zapier.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Lease &amp; Tenant Automation">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Tenant Follow-up</h3><p>Automated multi-channel sequences that keep working a request until it's resolved or confirmed.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Tenant Follow-up">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Owner Reports</h3><p>Weekly, confidence-labeled reports on occupancy and maintenance activity — delivered, not requested.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Owner Reports">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Custom Portfolio Interface</h3><p>A simplified dashboard your team actually uses, synced with your existing PM software and Zapier account.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Custom Portfolio Interface">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Full Property Operations System</h3><p>All of the above, built and run as one system — intake through reporting, end to end.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Full Property Operations System">Get a quote ↗</a></article>
       </div>
-
-      <div class="quote-grid reveal">
-        <div class="quote-card">
-          <div class="quote-icon">SRC</div>
-          <h3>Tenant Intake & Triage</h3>
-          <p>Continuous request scanning, urgency scoring, and routing — delivered straight to your PM software.</p>
-          <a href="#contact" class="btn btn-ghost">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">CRM</div>
-          <h3>Lease & Tenant Automation</h3>
-          <p>Leases, tenants, and maintenance stages synced automatically, connected to your existing tools and Zapier.</p>
-          <a href="#contact" class="btn btn-ghost">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">OUT</div>
-          <h3>Tenant Follow-up</h3>
-          <p>Automated multi-channel sequences that keep working a request until it's resolved or confirmed.</p>
-          <a href="#contact" class="btn btn-ghost">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">MKT</div>
-          <h3>Owner Reports</h3>
-          <p>Weekly, confidence-labeled reports on occupancy and maintenance activity — delivered, not requested.</p>
-          <a href="#contact" class="btn btn-ghost">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">INT</div>
-          <h3>Custom Portfolio Interface</h3>
-          <p>A simplified dashboard your team actually uses, synced with your existing PM software and Zapier account.</p>
-          <a href="#contact" class="btn btn-ghost">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">ALL</div>
-          <h3>Full Property Operations System</h3>
-          <p>All of the above, built and run as one system — intake through reporting, end to end.</p>
-          <a href="#contact" class="btn btn-ghost">Get a quote →</a>
-        </div>
-      </div>
-
-      <div class="pricing-note reveal">
-        Engagements typically start with a paid audit of your current process, followed by a build phase and an ongoing monthly retainer to run and improve the system. Message us on WhatsApp or fill in the form below — we'll reply within 24 hours.
-      </div>
+      <p class="vp-note-l" data-rv>Most engagements start with a paid audit, then a build phase and a monthly retainer to run and improve the system. We reply within 24 hours.</p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <div class="faq-head reveal">
-        <div class="eyebrow">Common questions</div>
-        <h2 class="display">Everything you want to know.</h2>
+  <section class="sec" id="faq">
+    <div class="wrap fq">
+      <div class="split-l">
+        <span class="label b">Common questions</span>
+        <h2 class="h-l" data-split>Everything you want to know.</h2>
       </div>
-      <div class="faq-list reveal">
-        <div class="faq-item open">
-          <button class="faq-q" type="button">We already use a PM software for leases — does this replace it?<span class="faq-plus">+</span></button>
-          <div class="faq-a">No. We sync with whatever PM software you already run — Buildium, AppFolio, a spreadsheet, or something custom-built. If your current software is more than your team needs day-to-day, we can also build a simplified interface on top of it. Nothing you rely on gets replaced unless you want it to.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">How do you handle sensitive deal and financial data?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Every piece of data we surface is labeled by confidence — Verified (cross-checked against public records), Modeled (estimated from available data), or Unconfirmed — so your team always knows what to trust before acting on it. We never present a guess as a fact.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">Do you only work with acquisitions teams, or also title companies and property managers?<span class="faq-plus">+</span></button>
-          <div class="faq-a">All of the above. The underlying systems — sourcing, scoring, CRM automation, reporting — apply across acquisitions firms, title companies, property managers, and real estate investors. We scope the specifics to your workflow.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">What does the process actually look like?<span class="faq-plus">+</span></button>
-          <div class="faq-a">We start with an audit of your current process — team, tools, data flow, bottlenecks — and come back with a prioritized roadmap and ROI estimate. Then we build the agreed systems. After launch, we monitor performance and keep optimizing rather than disappearing after handoff.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">Is this only for large property portfolios?<span class="faq-plus">+</span></button>
-          <div class="faq-a">No. We're built for boutique teams — typically 5 to 50 people — where the manual workload is heavy relative to team size. That's usually where automation has the clearest, fastest payoff.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">What if we're not ready for a full system yet?<span class="faq-plus">+</span></button>
-          <div class="faq-a">You don't have to start with everything. Most clients start with a single workflow — tenant intake, lease cleanup, or weekly owner reports — and expand once it's proven out.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">We already use Zapier — does that still work?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Yes. If you have a Zapier account, especially a paid plan, we connect it directly so your existing automations keep running through the new system instead of being rebuilt from scratch.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">Do you build automations outside of real estate too?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Yes — we build all of the same categories of system for any business type. Real estate acquisitions, title, and property management are simply where we're focused right now. <a href="/automation/" style="color:var(--brass-2);text-decoration:underline">See everything we build →</a></div>
-        </div>
+      <div class="fq-list" data-rv>
+        <details open><summary>We already use a PM software for leases — does this replace it?</summary><p class="fq-a">No. We sync with what you already run — Buildium, AppFolio, a spreadsheet or something custom — and can add a simpler interface on top. Nothing gets replaced unless you want it to.</p></details>
+        <details><summary>How do you handle sensitive deal and financial data?</summary><p class="fq-a">Every figure is labeled Verified (checked against public records), Modeled (estimated) or Unconfirmed, so you know what to trust. We never present a guess as a fact.</p></details>
+        <details><summary>Do you only work with acquisitions teams, or also title companies and property managers?</summary><p class="fq-a">All of them, plus real estate investors. The same systems apply; we scope the specifics to your workflow.</p></details>
+        <details><summary>What does the process actually look like?</summary><p class="fq-a">We audit your current process, send a prioritized roadmap with an ROI estimate, then build. After launch we monitor and keep improving.</p></details>
+        <details><summary>Is this only for large property portfolios?</summary><p class="fq-a">No. We're built for teams of 5 to 50 people, where automation usually pays off fastest.</p></details>
+        <details><summary>What if we're not ready for a full system yet?</summary><p class="fq-a">Start with one workflow — tenant intake, lease cleanup, or weekly owner reports — and expand once it's proven.</p></details>
+        <details><summary>We already use Zapier — does that still work?</summary><p class="fq-a">Yes. We connect your Zapier account directly, so your existing automations keep running.</p></details>
+        <details><summary>Do you build automations outside of real estate too?</summary><p class="fq-a">Yes — the same systems work for any business. Real estate, title and property management are where we're focused right now. <a href="/automation/">See everything we build →</a></p></details>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section" id="contact">
-    <div class="container cta-inner">
-      <div class="cta-copy reveal">
-        <div class="eyebrow">Get started</div>
-        <h2 class="display">Tell us where the manual work is heaviest.</h2>
-        <p class="lead">Send us your details and we'll tell you exactly which system fits your portfolio, how long it takes to set up, and what it costs. No sales pressure. Just a straight answer.</p>
-        <div class="cta-actions">
-          <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20automate%20our%20property%20management%20operations" class="btn btn-primary magnetic" target="_blank" rel="noopener">Message us on WhatsApp ↗</a>
-          <a href="/automation/" class="btn btn-ghost">See all automations</a>
+  <!-- CONTACT -->
+  <section class="sec ct" id="contact">
+    <div class="wrap">
+      <span class="label b">Get started</span>
+      <h2 class="h-xl ct-title" style="max-width:16ch;font-size:clamp(2.4rem,7vw,8rem)" data-split>Tell us where the manual work is heaviest.</h2>
+      <div class="ct-grid">
+        <div class="ct-l" data-rv>
+          <p class="copy">Send your details and we'll tell you which system fits, how long it takes and what it costs. No sales pressure.</p>
+          <div class="ct-direct">
+            <a href="tel:+918968806535">Prefer a call? Reach us directly <span>↗</span></a>
+            <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20automate%20our%20property%20management%20operations" target="_blank" rel="noopener">Or message us on WhatsApp <span>↗</span></a>
+            <a href="mailto:sales@clannco.com">sales@clannco.com <span>↗</span></a>
+          </div>
         </div>
+        <form class="form" data-rv action="https://formsubmit.co/sales@clannco.com" method="POST" onsubmit="var b=this.querySelector('button'); b.textContent='Sending…'; b.disabled=true;">
+          <input type="hidden" name="_subject" value="New property management automation inquiry — Clannco website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <h3>What can we automate for you?</h3>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" placeholder="Name" required="" type="text"/></div>
+          <div class="field"><label for="f-business_type">Business type</label><select id="f-business_type" name="business_type" required=""><option value="">What kind of business?</option><option>Property management company</option><option>Real estate acquisitions firm</option><option>Title company</option><option>Real estate investor</option><option>Other real estate business</option><option>Other business (not real estate)</option></select></div>
+          <div class="field"><label for="f-automation_type">Which system?</label><select id="f-automation_type" name="automation_type" required=""><option value="">Select a service</option><option>Tenant Intake &amp; Triage</option><option>Lease &amp; Tenant Automation</option><option>Tenant Follow-up</option><option>Owner Reports</option><option>Custom Portfolio Interface</option><option>Full Property Operations System</option><option>Not sure — advise me</option></select></div>
+          <div class="field"><label for="f-city">City / Market</label><input id="f-city" name="city" placeholder="Your primary market…" required="" type="text"/></div>
+          <button class="btn" type="submit">Send my request ↗</button>
+        </form>
       </div>
-
-      <form class="contact-form reveal" action="https://formsubmit.co/sales@clannco.com" method="POST" onsubmit="handleSubmit(event)">
-        <input type="hidden" name="_subject" value="New property management automation inquiry — Clannco website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <h3>What can we automate for you?</h3>
-        <div class="form-grid">
-          <div class="field">
-            <label for="f-name">Your name</label>
-            <input id="f-name" type="text" name="name" placeholder="Name" required>
-          </div>
-          <div class="field">
-            <label for="f-business_type">Business type</label>
-            <select id="f-business_type" name="business_type" required>
-              <option value="">What kind of business?</option>
-              <option>Property management company</option>
-              <option>Real estate acquisitions firm</option>
-              <option>Title company</option>
-              <option>Real estate investor</option>
-              <option>Other real estate business</option>
-              <option>Other business (not real estate)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-automation_type">Which system?</label>
-            <select id="f-automation_type" name="automation_type" required>
-              <option value="">Select a service</option>
-              <option>Tenant Intake & Triage</option>
-              <option>Lease & Tenant Automation</option>
-              <option>Tenant Follow-up</option>
-              <option>Owner Reports</option>
-              <option>Custom Portfolio Interface</option>
-              <option>Full Property Operations System</option>
-              <option>Not sure — advise me</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-city">City / Market</label>
-            <input id="f-city" type="text" name="city" placeholder="Your primary market…" required>
-          </div>
-          <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%">Send my request →</button>
-        </div>
-      </form>
     </div>
   </section>
-
 </main>
 
-<a href="#contact" class="btn float-cta" data-i18n="float_cta">Get started ↗</a>
-
-<a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05 2C6.51 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.95 9.95 0 0 0 12.05 22c5.54 0 10.03-4.48 10.03-10S17.59 2 12.05 2zm0 18.31c-1.65 0-3.2-.44-4.53-1.22l-.325-.192-3.005.784.802-2.93-.212-.302A8.29 8.29 0 0 1 3.72 12c0-4.6 3.73-8.31 8.33-8.31 4.6 0 8.33 3.71 8.33 8.31 0 4.6-3.73 8.31-8.33 8.31z"/></svg>
-</a>
-
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand-col">
-      <a href="/" class="logo footer-logo" aria-label="Clannco home">
-        <span class="logo-mark"><svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">
-          <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-            <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-            <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-            <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-            <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-            <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-          </g>
-        </svg></span>
-        <span>Clannco</span>
-      </a>
-      <p class="footer-tag">AI Automation &amp; Operational Intelligence</p>
-      <a href="#contact" class="btn btn-primary magnetic">Get started ↗</a>
+<footer class="ft">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="/" class="nv-logo" aria-label="Clannco home"><svg class="logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/><path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/><circle class="logo-pin-fill" cx="540" cy="478" r="62"/><path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/><path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/></svg><span>Clannco</span></a>
+      <p>AI Automation &amp; Operational Intelligence</p>
+      <a href="#contact" class="btn">Book a call ↗</a>
     </div>
-    <nav class="footer-col" aria-label="Footer">
-      <span class="footer-head">Explore</span>
-      <a href="/" data-i18n="nav_home">Home</a>
-      <a href="/automation/">All Automations</a>
-      <a href="#sourcing">Deal Sourcing</a>
-      <a href="#crm">CRM & Intelligence</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
+    <nav class="ft-col" aria-label="Footer">
+      <span class="label">Explore</span>
+      <a href="/automation/">Automation</a><a href="/#segments">Segments</a><a href="/#work">Work</a><a href="/#system">Growth Systems</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a>
     </nav>
-    <div class="footer-col">
-      <span class="footer-head">Contact</span>
-      <a href="tel:+918968806535">+91 89688 06535</a>
-      <a href="mailto:sales@clannco.com">sales@clannco.com</a>
+    <div class="ft-col">
+      <span class="label">Contact</span>
+      <a href="tel:+918968806535">+91 89688 06535</a><a href="mailto:sales@clannco.com">sales@clannco.com</a>
       <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">WhatsApp us</a>
     </div>
-    <div class="footer-col">
-      <span class="footer-head">Legal</span>
+    <div class="ft-col">
+      <span class="label">Legal</span>
       <a href="/terms">Terms &amp; Conditions</a>
     </div>
   </div>
-  <div class="container footer-bottom">
-    <span>© 2026 Clannco · AI Automation for Property Management Operations</span>
-    <a href="#top" class="footer-top-link">Back to top ↑</a>
-  </div>
-  <div class="footer-mark" aria-hidden="true">Clannco</div>
+  <div class="ft-mark" aria-hidden="true">Clann<b>co</b></div>
+  <div class="ft-bottom"><span>© 2026 Clannco · AI Automation &amp; Operational Intelligence</span><a href="#top">Back to top ↑</a></div>
 </footer>
-</div>
+
+<a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" class="wa" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>
+</a>
 
 <script src="/assets/js/vendor/gsap-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/ScrollTrigger-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/lenis-1.1.14.min.js"></script>
 <script src="/assets/js/vendor/SplitText-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/CustomEase-3.13.0.min.js"></script>
-<script src="/assets/js/vendor/Flip-3.13.0.min.js"></script>
-<script src="/assets/js/vendor/barba-2.10.3.umd.js"></script>
-<script type="module" src="/assets/js/app.js"></script>
+<script type="module" src="/assets/js/home/page.js"></script>
 </body>
 </html>

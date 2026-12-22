@@ -71,804 +71,436 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&family=Barlow+Condensed:wght@700;900&family=JetBrains+Mono:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/clannco.css">
-<link rel="stylesheet" href="/assets/css/home.css" data-page-css>
-<link rel="stylesheet" href="/assets/css/motion.css">
-<link rel="stylesheet" href="/assets/css/os.css">
-<link rel="modulepreload" href="/assets/js/app.js">
-<link rel="modulepreload" href="/assets/js/core/ui.js">
-<link rel="modulepreload" href="/assets/js/core/env.js">
-<link rel="modulepreload" href="/assets/js/core/main.js">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-v2.css">
+<link rel="modulepreload" href="/assets/js/home/home.js">
+<link rel="modulepreload" href="/assets/js/home/laptop.js">
+<link rel="modulepreload" href="/assets/js/home/sections.js">
+<link rel="modulepreload" href="/assets/js/home/trail.js">
+<link rel="modulepreload" href="/assets/js/home/wheel.js">
 <link rel="modulepreload" href="/assets/js/core/gsap-setup.js">
-<link rel="modulepreload" href="/assets/js/core/config.js">
 <link rel="modulepreload" href="/assets/js/core/scroll.js">
-<link rel="modulepreload" href="/assets/js/core/motion.js">
-<link rel="modulepreload" href="/assets/js/core/pointer.js">
-<link rel="modulepreload" href="/assets/js/core/intro.js">
-<link rel="modulepreload" href="/assets/js/scenes/network.js">
-<link rel="modulepreload" href="/assets/js/scenes/morph.js">
-<link rel="modulepreload" href="/assets/js/core/transitions.js">
-<link rel="modulepreload" href="/assets/js/core/hud.js">
-<link rel="modulepreload" href="/assets/js/core/stage-director.js">
-<link rel="modulepreload" href="/assets/js/core/sections.js">
+<link rel="modulepreload" href="/assets/js/core/env.js">
 <script>
-  document.documentElement.classList.add('has-js', 'hero-wait');
-  // Repeat visits in a session skip the preloader; decided before first paint so it never flashes.
-  try { if (sessionStorage.getItem('clannco:intro-seen') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}
-  // If the motion system never reports ready, fall back to plain, fully visible static content.
+  document.documentElement.classList.add('js');
+  // If the script never reports ready, show the plain, fully visible page.
   window.addEventListener('load', function () {
-    setTimeout(function () {
-      if (window.__clanncoReady) return;
-      document.documentElement.classList.remove('has-js');
-      var p = document.getElementById('preloader');
-      if (p) p.classList.add('done');
-    }, 3000);
+    setTimeout(function () { if (!window.__clanncoReady) document.documentElement.classList.remove('js'); }, 3000);
   });
 </script>
 </head>
-<body data-page="home" data-barba="wrapper">
+<body>
+<a class="skip" href="#why">Skip to content</a>
 
-<!-- PRELOADER -->
-<div class="preloader" id="preloader">
-  <div class="pre-inner">
-    <div class="pre-logo">
-      <svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true">
-        <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-          <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-          <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-          <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-          <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-          <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-        </g>
-      </svg>
-    </div>
-    <div class="pre-word">Clann<b>co</b></div>
-    <div class="pre-bar"><i></i></div>
-    <div class="pre-count">00</div>
+<header class="nv">
+  <a href="/" class="nv-logo" aria-label="Clannco home"><svg class="logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/><path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/><circle class="logo-pin-fill" cx="540" cy="478" r="62"/><path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/><path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/></svg><span>Clannco</span></a>
+  <div class="nv-right">
+    <a href="#contact" class="nv-a">Book a call</a>
+    <button class="nv-menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
   </div>
-</div>
+</header>
 
-
-<div data-barba="container" data-barba-namespace="home">
-<nav class="nav">
-  <a href="#top" class="logo" aria-label="Clannco home">
-    <span class="logo-mark"><svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">
-  <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-    <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-    <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-    <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-    <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-    <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-  </g>
-</svg></span>
-    <span>Clannco</span>
-  </a>
-  <div class="nav-links">
-    <div class="nav-dropdown" id="navAutoDropdown">
-      <button class="nav-drop-btn" id="navAutoBtn" type="button" aria-haspopup="true" aria-expanded="false">
-        <span data-i18n="nav_automation">Automation</span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="nav-drop-menu" id="navAutoMenu" role="menu">
-        <a href="/automation/" role="menuitem"><b>All Automation</b><span>Everything we build ↗</span></a>
-        <a href="/automation/real-estate" role="menuitem">Real Estate Acquisitions<span>Deal sourcing, scoring, CRM</span></a>
-        <a href="/automation/property-management" role="menuitem">Property Management<span>Tenants, maintenance, renewals</span></a>
-        <a href="/automation/title-companies" role="menuitem">Title Companies<span>Status, documents, closings</span></a>
-        <a href="/automation/real-estate-investors" role="menuitem">Real Estate Investors<span>Deal flow, market intel</span></a>
-        <a href="/automation/professional-services" role="menuitem">Professional Services<span>Intake, scheduling, CRM</span></a>
-        <a href="/automation/agencies" role="menuitem">Agencies<span>Reporting, routing, onboarding</span></a>
-      </div>
-    </div>
-    <a href="#segments" data-i18n="nav_segments">Segments</a>
-    <a href="#system" data-i18n="nav_system">Growth Systems</a>
-    <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
-    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+<nav class="mn" id="menu" aria-label="Main">
+  <div class="mn-main">
+    <a href="/automation/">Automation</a>
+    <a href="#segments">Segments</a>
+    <a href="#work">Work</a>
+    <a href="#system">Growth systems</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
   </div>
-  <div class="nav-cluster">
-    <a href="#contact" class="btn btn-primary magnetic"><span class="btn-label">Book a call ↗</span></a>
+  <div class="mn-side">
+    <span class="label b">Automation by industry</span>
+    <a href="/automation/real-estate">Real Estate Acquisitions<span>Deal sourcing, scoring, CRM</span></a>
+    <a href="/automation/property-management">Property Management<span>Tenants, maintenance, renewals</span></a>
+    <a href="/automation/title-companies">Title Companies<span>Status, documents, closings</span></a>
+    <a href="/automation/real-estate-investors">Real Estate Investors<span>Deal flow, market intel</span></a>
+    <a href="/automation/professional-services">Professional Services<span>Intake, scheduling, CRM</span></a>
+    <a href="/automation/agencies">Agencies<span>Reporting, routing, onboarding</span></a>
   </div>
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <div class="mobile-drop" id="mobileAutoDrop">
-    <button class="mobile-drop-btn" id="mobileAutoBtn" type="button" aria-expanded="false">
-      <span data-i18n="nav_automation_arrow">Automation ↗</span>
-      <svg class="mchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
-    <div class="mobile-drop-menu" id="mobileAutoMenu">
-      <a href="/automation/">All Automation</a>
-      <a href="/automation/real-estate">Real Estate Acquisitions</a>
-      <a href="/automation/property-management">Property Management</a>
-      <a href="/automation/title-companies">Title Companies</a>
-      <a href="/automation/real-estate-investors">Real Estate Investors</a>
-      <a href="/automation/professional-services">Professional Services</a>
-      <a href="/automation/agencies">Agencies</a>
-    </div>
-  </div>
-  <a href="#segments" data-i18n="nav_segments">Segments</a>
-  <a href="#system" data-i18n="nav_system">Growth Systems</a>
-  <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
-  <a href="#faq" data-i18n="nav_faq">FAQ</a>
-  <a href="#contact">Book a call</a>
-</div>
-
 <main id="top">
-  <section class="hero">
-    <canvas class="bg3d" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
-    <div class="container hero-grid">
-      <div class="hero-copy reveal">
-        <div class="hero-badge">AI Automation &amp; Operational Intelligence</div>
-        <h1 class="display">
-          <span class="hl hl-1">Most of what eats your week</span>
-          <span class="hl hl-2"><span class="outline">doesn't need a human.</span></span>
-          <span class="hl hl-3">It needs <span class="brass">a system.</span></span>
-        </h1>
-        <div class="hero-panel">
-          <p class="lead">Scale the business, not the headcount. Clannco builds the systems that run your business without you standing over them — deal sourcing, lead scoring, follow-up, booking, and the CRM to track it all. The repetitive work that fills your day runs on its own, so your team spends their time where it actually counts.</p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary magnetic">Book a discovery call</a>
-            <a href="#contact" class="btn btn-ghost">Tell us what's slowing you down</a>
+  <!-- HERO: the laptop opens on arrival, runs the system on its screen, and closes as you scroll past -->
+  <div class="hx-wrap">
+    <section class="hx" aria-label="Introduction">
+      <div class="hx-in">
+        <div class="lp" aria-hidden="true">
+          <div class="lp-in">
+            <div class="lp-glow"></div>
+            <img class="lp-desk" src="/assets/laptop/table.webp" width="1680" height="900" alt="">
+            <canvas class="lp-cv" width="1112" height="834"></canvas>
+            <img class="lp-open" src="/assets/laptop/open.webp" width="1440" height="1080" alt="" fetchpriority="high">
+            <div class="lt-screen">
+              <div class="lt-ui">
+              <div class="lt-bg"></div><svg class="lt-terrain" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
+              <div class="lt-bar"><span>Clannco / OS</span><i>System live</i></div>
+              <svg class="lt-viz" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
+              <div class="lt-shade"></div>
+              <p class="lt-title"><span class="l1"><span>Approach</span><span>&amp;</span></span><span class="l2">Technology</span></p>
+              <p class="lt-sub">Automating the work<br>behind local business</p>
+              <div class="lt-tag">Sample data</div>
+              <div class="lt-scan"></div><div class="lt-grain"></div>
+              </div>
+              <div class="lt-power"></div>
+              </div>
+            <div class="lp-spill"></div>
           </div>
-          <p class="hero-note">A real reply within 24 hours — from the people who'll build it, not a sales rep.</p>
+        </div>
+        <div class="hx-copy">
+          <h1 class="h-xl">Most of what eats your week <em class="g">doesn't need a human.</em></h1>
+          <div class="hx-side">
+            <p class="lede"><strong class="brass">It needs a system.</strong> Clannco builds the systems that run your business without you standing over them.</p>
+            <a href="#contact" class="btn">Book a discovery call ↗</a>
+          </div>
         </div>
       </div>
-
-      <aside class="signal-card card reveal" aria-label="Operations dashboard preview">
-        <div class="signal-inner">
-          <div class="signal-top">
-            <h2>Your<br>Operations</h2>
-            <div class="live-pill">Right now</div>
-          </div>
-          <div class="map">
-            <div class="route"></div>
-            <div class="pin one"></div>
-            <div class="pin two"></div>
-            <div class="pin three"></div>
-          </div>
-          <div class="metric-grid">
-            <div class="metric">
-              <strong>24/7</strong>
-              <span>Systems running whether you're online or not</span>
-            </div>
-            <div class="metric">
-              <strong>5–7</strong>
-              <span>Days to go live</span>
-            </div>
-          </div>
-          <div class="search-card">
-            <div class="search-query"><span></span> this week's pipeline</div>
-            <div class="rank-bars">
-              <div class="rank-bar" style="--w:92%"><b>Inquiries responded to instantly</b></div>
-              <div class="rank-bar" style="--w:78%"><b>Follow-ups sent automatically</b></div>
-              <div class="rank-bar" style="--w:65%"><b>Leads scored & routed</b></div>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
+    </section>
+  </div>
 
   <!-- WHY CLANNCO -->
-  <section class="diff-section" id="why">
-    <div class="container diff-inner reveal">
-      <div class="eyebrow">Why Clannco</div>
-      <h2 class="display">Everyone sells you a tool.<br>We hand you a system that runs without you.</h2>
-      <div class="diff-card">
-        <p>You didn't start this business to answer the same DM forty times a day. But that's where you are — replying to bookings at midnight, chasing leads that went cold, re-typing the same appointment into three different apps. That's not running a business. That's being the most expensive employee in it.</p>
-        <p>Every hour you spend doing what a system could do for you is an hour you're not spending growing the thing, fixing the thing, or just having a life outside it. Front desk, follow-ups, reviews, lead chasing, deal tracking — if it's repetitive, if it's the same conversation on loop, it can run without you touching it.</p>
-        <p>We don't sell you software and disappear. We build the system, we test it before it touches a real customer, and we keep it running after — so the only decision left for you is what you do with the time it just gave back.</p>
+  <section class="st" id="why">
+    <div class="wrap">
+      <span class="label b">Why Clannco</span>
+      <h2 class="h-l st-title" data-split>Everyone sells you a tool. We hand you <em class="y">a system that runs without you.</em></h2>
+      <p class="st-big" data-words>Scale the business, not the headcount. Clannco builds the systems behind deal sourcing, lead scoring, follow-up, booking and your CRM — so your team spends its time where it counts.</p>
+      <div class="st-cols">
+        <p data-rv>You didn't start a business to answer the same DM forty times a day, chase cold leads at midnight, or re-type bookings into three apps.</p>
+        <p data-rv>If it's repetitive, a system can do it. We build it, test it before it reaches a customer, and keep it running — you just decide what to do with the time it gives back.</p>
+      </div>
+      <div class="out">
+        <div class="out-i" data-rv><div class="out-n g">30+</div><p>Hours of manual work a week a system can take off your plate</p></div>
+        <div class="out-i" data-rv><div class="out-n g">24/7</div><p>Every call answered, every lead chased — online or not</p></div>
+        <div class="out-i" data-rv><div class="out-n brass">0</div><p>Leads lost because nobody followed up in time</p></div>
       </div>
     </div>
   </section>
 
-  <!-- OUTCOME STRIP -->
-  <section class="outcome-strip">
-    <div class="outcome-grid reveal">
-      <div class="outcome-item">
-        <div class="outcome-num">30+</div>
-        <div class="outcome-label">Hours of manual work a week a system can take off your plate</div>
-      </div>
-      <div class="outcome-item">
-        <div class="outcome-num">24/7</div>
-        <div class="outcome-label">Every call answered, every lead chased — online or not</div>
-      </div>
-      <div class="outcome-item">
-        <div class="outcome-num">0</div>
-        <div class="outcome-label">Leads lost because nobody followed up in time</div>
-      </div>
+  <!-- SEGMENTS -->
+  <section class="sec sg" id="segments">
+    <div class="wrap sec-head">
+      <span class="label b">Which one's you?</span>
+      <h2 class="h-l" data-split>Built for how your business <em class="g">actually runs.</em></h2>
+      <p class="lede" data-rv>Same automation and CRM stack underneath — scoped to the way each segment actually works.</p>
     </div>
   </section>
-
-  <!-- SEGMENT PICKER -->
-  <section class="segment-picker" id="segments">
-    <div class="container">
-      <div class="segment-head reveal">
-        <div class="eyebrow">Which one's you?</div>
-        <h2 class="display">Built for how your business actually runs.</h2>
-        <p class="lead">Same automation and CRM stack underneath — scoped to the way each segment actually works.</p>
-      </div>
-      <div class="segment-grid reveal">
-        <a class="segment-card" href="/automation/real-estate">
-          <span class="segment-tag">Featured</span>
-          <h3>Real Estate Acquisitions</h3>
-          <p>Deal sourcing, owner-inquiry scoring, follow-up sequences, and a CRM view of every deal's stage.</p>
-          <span class="segment-link">See the system →</span>
-        </a>
-        <a class="segment-card" href="/automation/property-management">
-          <h3>Property Management</h3>
-          <p>Tenant inquiries, maintenance requests, and renewal follow-ups — handled without a full-time front desk.</p>
-          <span class="segment-link">See the system →</span>
-        </a>
-        <a class="segment-card" href="/automation/title-companies">
-          <h3>Title Companies</h3>
-          <p>Status updates, document chasing, and closing-day coordination running on autopilot.</p>
-          <span class="segment-link">See the system →</span>
-        </a>
-        <a class="segment-card" href="/automation/real-estate-investors">
-          <h3>Real Estate Investors</h3>
-          <p>Deal flow scoring and market intelligence feeds, built around your specific buy criteria.</p>
-          <span class="segment-link">See the system →</span>
-        </a>
-        <a class="segment-card" href="/automation/professional-services">
-          <h3>Professional Services</h3>
-          <p>Client intake, scheduling, and follow-up — for firms who bill hours, not front-desk time.</p>
-          <span class="segment-link">See the system →</span>
-        </a>
-        <a class="segment-card" href="/automation/agencies">
-          <h3>Agencies</h3>
-          <p>Client reporting, lead routing, and onboarding sequences that don't need a project manager to babysit them.</p>
-          <span class="segment-link">See the system →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- MORPHING 3D SHOWCASE -->
-  <section class="morph-stage" id="search-showcase" aria-label="The Clannco system">
-    <div class="morph-sticky">
-      <canvas class="morph-canvas" aria-hidden="true"></canvas>
-      <div class="morph-head">
-        <div class="eyebrow">The Clannco system</div>
-      </div>
-      <div class="morph-captions">
-        <article class="morph-cap is-active">
-          <div data-i18n="m1_k" class="morph-kicker">01 — Visibility layer · Website</div>
-          <h2 data-i18n="m1_h" class="display">Be the business your city finds first.</h2>
-          <p data-i18n="m1_p" class="lead">A fast, credible website built in 7 days — the foundation every local search points back to.</p>
+  <!-- INDUSTRIES: one gold thread through one handmade object per industry (assets/js/home/thread.js) -->
+  <section class="th">
+    <div class="th-stage">
+      <nav class="th-nav" aria-label="Industries"><button type="button">Acquisitions</button><button type="button">Property</button><button type="button">Title</button><button type="button">Investors</button><button type="button">Firms</button><button type="button">Agencies</button></nav>
+      <div class="th-copy">
+        <article class="th-item" data-obj="building" data-flow="Owner enquiry|Lead score|Follow-up|Deal stage|Offer sent">
+          <span class="label b">Featured</span><h3 class="h-l">Real Estate Acquisitions</h3><p>Deal sourcing, owner-inquiry scoring, follow-up sequences, and a CRM view of every deal's stage.</p><a class="arrow-link" href="/automation/real-estate" aria-label="See the system: Real Estate Acquisitions">See the system ↗</a>
         </article>
-        <article class="morph-cap">
-          <div data-i18n="m2_k" class="morph-kicker">02 — Visibility layer · Maps</div>
-          <h2 data-i18n="m2_h" class="display">Show up first when they search nearby.</h2>
-          <p data-i18n="m2_p" class="lead">Full Google Business Profile setup and local optimisation, so the top three map results are yours.</p>
+        <article class="th-item" data-obj="keys" data-flow="Tenant message|Triage|Work order|Vendor booked|Renewal">
+          <span class="label b">Property</span><h3 class="h-l">Property Management</h3><p>Tenant inquiries, maintenance requests, and renewal follow-ups — handled without a full-time front desk.</p><a class="arrow-link" href="/automation/property-management" aria-label="See the system: Property Management">See the system ↗</a>
         </article>
-        <article class="morph-cap">
-          <div data-i18n="m3_k" class="morph-kicker">03 — Visibility layer · Reviews</div>
-          <h2 data-i18n="m3_h" class="display">Turn happy customers into 5-star proof.</h2>
-          <p data-i18n="m3_p" class="lead">An automated review system that asks every customer at the right moment — trust that compounds every week.</p>
+        <article class="th-item" data-obj="deed" data-flow="File opened|Docs chased|Status update|Closing set|Funded">
+          <span class="label b">Closings</span><h3 class="h-l">Title Companies</h3><p>Status updates, document chasing, and closing-day coordination running on autopilot.</p><a class="arrow-link" href="/automation/title-companies" aria-label="See the system: Title Companies">See the system ↗</a>
         </article>
-        <article class="morph-cap">
-          <div data-i18n="m4_k" class="morph-kicker">04 — Visibility layer · Social</div>
-          <h2 data-i18n="m4_h" class="display">Your brand, growing with a plan.</h2>
-          <p data-i18n="m4_p" class="lead">Instagram, Facebook and TikTok growth consulting — audits, strategy, and regular reviews, while you stay in control.</p>
+        <article class="th-item" data-obj="growth" data-flow="Listing feed|Buy-box match|Comps pulled|Deal alert|Pipeline">
+          <span class="label b">Deal flow</span><h3 class="h-l">Real Estate Investors</h3><p>Deal flow scoring and market intelligence feeds, built around your specific buy criteria.</p><a class="arrow-link" href="/automation/real-estate-investors" aria-label="See the system: Real Estate Investors">See the system ↗</a>
         </article>
-        <article class="morph-cap">
-          <div data-i18n="m5_k" class="morph-kicker">05 — Automation layer · Always on</div>
-          <h2 data-i18n="m5_h" class="display">Replies in two seconds, 24/7.</h2>
-          <p data-i18n="m5_p" class="lead">AI bots on Telegram &amp; WhatsApp that book appointments and answer every enquiry in your voice.</p>
+        <article class="th-item" data-obj="briefcase" data-flow="Intake form|Qualified|Consult booked|Reminder|Client file">
+          <span class="label b">Firms</span><h3 class="h-l">Professional Services</h3><p>Client intake, scheduling, and follow-up — for firms who bill hours, not front-desk time.</p><a class="arrow-link" href="/automation/professional-services" aria-label="See the system: Professional Services">See the system ↗</a>
         </article>
-        <article class="morph-cap">
-          <div data-i18n="m6_k" class="morph-kicker">06 — The system · Growth</div>
-          <h2 data-i18n="m6_h" class="display">Everything compounding into customers.</h2>
-          <p data-i18n="m6_p" class="lead">The visibility layer brings people in; the automation layer answers, books and follows up — so demand turns into customers without you in the loop.</p>
-        </article>
-      </div>
-      <div class="morph-steps">
-        <button class="morph-step is-active" type="button" data-i="0">01</button>
-        <button class="morph-step" type="button" data-i="1">02</button>
-        <button class="morph-step" type="button" data-i="2">03</button>
-        <button class="morph-step" type="button" data-i="3">04</button>
-        <button class="morph-step" type="button" data-i="4">05</button>
-        <button class="morph-step" type="button" data-i="5">06</button>
-      </div>
-      <div class="morph-hint">Scroll to explore ↓</div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Cafés <b>↗</b></span><span>Salons <b>↗</b></span><span>Restaurants <b>↗</b></span><span>Boutiques <b>↗</b></span><span>Service businesses <b>↗</b></span><span>Gyms <b>↗</b></span><span>Local businesses <b>↗</b></span><span>Every city <b>↗</b></span>
-      <span>Cafés <b>↗</b></span><span>Salons <b>↗</b></span><span>Restaurants <b>↗</b></span><span>Boutiques <b>↗</b></span><span>Service businesses <b>↗</b></span><span>Gyms <b>↗</b></span><span>Local businesses <b>↗</b></span><span>Every city <b>↗</b></span>
-    </div>
-  </div>
-
-  <section class="intro">
-    <div class="container intro-grid">
-      <div class="reveal">
-        <div class="eyebrow" data-i18n="intro_eyebrow">The gap every local business is falling into</div>
-        <h2 class="display" data-i18n="intro_h2">Too small for big agencies. Too important to ignore.</h2>
-      </div>
-      <div class="intro-copy">
-        <article class="intro-card reveal">
-          <div class="intro-card-num">01</div>
-          <div>
-            <h3 data-i18n="c1_h">89% of searches happen on a mobile phone</h3>
-            <p data-i18n="c1_p">Before someone walks into your café, books your salon, or orders from your restaurant — they've already searched on their phone. If your business doesn't show up looking credible in seconds, they go to whoever does.</p>
-          </div>
-        </article>
-        <article class="intro-card reveal">
-          <div class="intro-card-num">02</div>
-          <div>
-            <h3 data-i18n="c2_h">Most local businesses have no digital presence at all</h3>
-            <p data-i18n="c2_p">In fast-growing cities across emerging markets, the majority of small businesses still rely entirely on word of mouth. Their competitors are invisible online too — which means whoever gets there first owns the local search results.</p>
-          </div>
-        </article>
-        <article class="intro-card reveal">
-          <div class="intro-card-num">03</div>
-          <div>
-            <h3 data-i18n="c3_h">Digital advertising costs a fraction of what it does in the West</h3>
-            <p data-i18n="c3_p">Google Ads, social media reach, and local SEO in high-growth markets cost 60–85% less than equivalent campaigns in Western Europe or North America — with audiences that are growing faster than anywhere else.</p>
-          </div>
+        <article class="th-item" data-obj="megaphone" data-flow="New lead|Routed|Onboarding|Weekly report|Renewal">
+          <span class="label b">Agencies</span><h3 class="h-l">Agencies</h3><p>Client reporting, lead routing, and onboarding sequences that don't need a project manager to babysit them.</p><a class="arrow-link" href="/automation/agencies" aria-label="See the system: Agencies">See the system ↗</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section leaks" id="problem">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow" data-i18n="leaks_eyebrow">Why customers walk past you to your competitor</div>
-          <h2 class="display" data-i18n="leaks_h2">You run a great business. Google just doesn't know it yet.</h2>
+  <!-- WORK: a wheel of projects, turned by scrolling (after carterogunsola.com) -->
+  <section class="wl" id="work">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="wl-tube" clipPathUnits="objectBoundingBox"><path d="M.03 .035 Q.5 -.03 .97 .035 Q.995 .04 .995 .08 Q1.005 .5 .995 .92 Q.995 .96 .97 .965 Q.5 1.03 .03 .965 Q.005 .96 .005 .92 Q-.005 .5 .005 .08 Q.005 .04 .03 .035Z"/></clipPath></svg>
+    <div class="wl-stage">
+      <div class="wl-head"><span class="label b">Our work</span><h2>Built by us. <em class="y">Live right now.</em></h2></div>
+      <article class="wl-item">
+        <div class="wl-img"><img src="/assets/work/2999-store.webp" alt="2999 STORE homepage with a blue and white high-top sneaker" width="1440" height="900" loading="lazy" decoding="async"></div>
+        <div class="wl-copy">
+          <h3 class="h-m">2999 STORE</h3>
+          <div class="chips"><span>Online store</span><span>Sneakers &amp; streetwear</span></div>
+          <a class="wl-go" href="https://2999store.in/" target="_blank" rel="noopener" aria-label="View project: 2999 STORE">View project ↗</a>
         </div>
-        <p class="lead" data-i18n="leaks_lead">Word of mouth built your business. Google will scale it. But only if you show up when people search for exactly what you offer, in your area, right now.</p>
-      </div>
+        <div class="wl-logo" aria-hidden="true"><b>2999</b></div>
+      </article>
+      <article class="wl-item">
+        <div class="wl-img"><img src="/assets/work/petfit.webp" alt="PetFit homepage with a cartoon cat and golden retriever" width="1440" height="900" loading="lazy" decoding="async"></div>
+        <div class="wl-copy">
+          <h3 class="h-m">PetFit</h3>
+          <div class="chips"><span>Platform</span><span>Pet care</span></div>
+          <a class="wl-go" href="https://petfit.co.in/" target="_blank" rel="noopener" aria-label="View project: PetFit">View project ↗</a>
+        </div>
+        <div class="wl-logo cream" aria-hidden="true"><img src="/assets/work/petfit-logo.png" alt="" width="117" height="40" loading="lazy"></div>
+      </article>
+      <article class="wl-item">
+        <div class="wl-img"><img src="/assets/work/paws-boutique.webp" alt="Paws Boutique homepage with a husky puppy" width="1440" height="900" loading="lazy" decoding="async"></div>
+        <div class="wl-copy">
+          <h3 class="h-m">Paws Boutique</h3>
+          <div class="chips"><span>Business website</span><span>Amritsar</span></div>
+          <a class="wl-go" href="https://pawsboutique.in/" target="_blank" rel="noopener" aria-label="View project: Paws Boutique">View project ↗</a>
+        </div>
+        <div class="wl-logo wine" aria-hidden="true"><svg viewBox="8 8 48 48"><g fill="#F2D5F8" transform="translate(10 10) scale(.69)"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></g></svg></div>
+      </article>
+    </div>
+  </section>
 
-      <div class="leak-grid">
-        <article class="leak-card reveal">
-          <div data-i18n="leak1_tag" class="tag">Gap 01</div>
-          <h3 data-i18n="leak1_h">No website, or a bad one</h3>
-          <p data-i18n="leak1_p">Most customers look up a business online before visiting. If your site looks dated, loads slowly, or doesn't exist — they've already chosen someone else before a word is spoken.</p>
+  <!-- THE SYSTEM -->
+  <section class="sec sy" id="system">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label b">Growth systems — one input into the bigger picture</span>
+        <h2 class="h-l" data-split>Six services. <em class="y">One fixed price.</em></h2>
+        <p class="lede" data-rv>Being findable feeds the automation: this layer brings real inbound demand into your CRM.</p>
+      </div>
+      <div class="sy-list">
+        <article class="sy-row" data-rv>
+          <span class="label">Visibility layer · Website</span>
+          <h3 class="h-m">Be the business your city <em class="g">finds first.</em></h3>
+          <div class="sy-body"><h4>Website that converts visitors into customers</h4><p>Live in 7 days. Mobile-first, one-tap contact, location pages and real photos — built to sell, not a template.</p><div class="chips"><span>Foundation</span></div></div>
         </article>
-        <article class="leak-card reveal">
-          <div data-i18n="leak2_tag" class="tag">Gap 02</div>
-          <h3 data-i18n="leak2_h">Invisible on Google Maps</h3>
-          <p data-i18n="leak2_p">"Café near me", "hair salon nearby", "best restaurant in town" — searched thousands of times every day. The top 3 map results get 80% of the clicks. If you're not there, that customer doesn't know you exist.</p>
+        <article class="sy-row" data-rv>
+          <span class="label">Visibility layer · Maps</span>
+          <h3 class="h-m"><em class="g">Show up first</em> when they search nearby.</h3>
+          <div class="sy-body"><h4>Google Maps — where local customers actually search</h4><p>Full Google Business Profile setup, local citations and weekly posts, so you're found first in your area.</p><div class="chips"><span>Visibility</span></div></div>
         </article>
-        <article class="leak-card reveal">
-          <div data-i18n="leak3_tag" class="tag">Gap 03</div>
-          <h3 data-i18n="leak3_h">No reviews working for you</h3>
-          <p data-i18n="leak3_p">Customers trust Google reviews more than any recommendation or ad. A business with 40 public reviews wins over one with 4 — every time. Every happy customer who never left a review is a missed sale.</p>
+        <article class="sy-row" data-rv>
+          <span class="label">Visibility layer · Reviews</span>
+          <h3 class="h-m">Turn happy customers into <em class="y">5-star proof.</em></h3>
+          <div class="sy-body"><h4>Review system that runs while you work</h4><p>An automatic review request after every visit, plus a QR card for your counter. Clients average 2+ new Google reviews a week.</p><div class="chips"><span>Proof</span></div></div>
         </article>
-        <article class="leak-card reveal">
-          <div data-i18n="leak4_tag" class="tag">Gap 04</div>
-          <h3 data-i18n="leak4_h">Agencies that go quiet after month one</h3>
-          <p data-i18n="leak4_p">The #1 complaint from small businesses about digital agencies? They take the monthly fee and disappear. No updates, no reports, no visible results. We reply within 24 hours. Every single time.</p>
+        <article class="sy-row" data-rv>
+          <span class="label">Visibility layer · Search ads</span>
+          <h3 class="h-m">Customers <em class="g">this week,</em> while SEO builds.</h3>
+          <div class="sy-body"><h4>Google Ads that bring in customers fast</h4><p>Local ads for high-intent searches like "salon near me", running while your SEO builds.</p><div class="chips"><span>Speed</span></div></div>
         </article>
-        <article class="leak-card reveal">
-          <div data-i18n="leak5_tag" class="tag">Gap 05</div>
-          <h3 data-i18n="leak5_h">No social presence keeping you top of mind</h3>
-          <p data-i18n="leak5_p">Your competitors are posting every day. Their regulars see their content and come back more often. New customers discover them and walk in. Social media isn't optional any more — it's the most visible part of your brand, and most local businesses are running it without a plan.</p>
+        <article class="sy-row" data-rv>
+          <span class="label">Visibility layer · Social</span>
+          <h3 class="h-m">Your brand, <em class="y">growing with a plan.</em></h3>
+          <div class="sy-body"><h4>Social media growth — consulting, not content</h4><p>Consulting for Instagram, Facebook and TikTok: we audit your accounts, study local competitors and give you a clear plan for what to post. You keep control of your accounts.</p><div class="chips"><span>Strategy</span></div></div>
         </article>
-        <article class="leak-card reveal">
-          <div data-i18n="leak6_tag" class="tag">Gap 06</div>
-          <h3 data-i18n="leak6_h">Enquiries that never get a reply — or get one too late</h3>
-          <p data-i18n="leak6_p">Most customers message a business on Telegram or WhatsApp and expect a reply within minutes. If they don't get one, they move on. An AI bot handles every enquiry instantly — booking appointments, answering questions, collecting details — even at midnight, even when you're flat out.</p>
+        <article class="sy-row" data-rv>
+          <span class="label">Automation layer · Always on</span>
+          <h3 class="h-m">Replies in <em class="g">two seconds,</em> 24/7.</h3>
+          <div class="sy-body"><h4>AI automation — Telegram &amp; WhatsApp bots that work 24/7</h4><p>AI bots on Telegram and WhatsApp that book appointments, answer FAQs, collect details and follow up — in your tone, around the clock.</p><div class="chips"><span>Appointment booking</span><span>Auto-replies &amp; FAQs</span><span>Customer management</span><span>Reminders &amp; follow-ups</span></div><a href="/automation/" class="arrow-link">See the full automation stack ↗</a></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section engine" id="system">
-    <div class="container engine-wrap">
-      <div class="sticky-title reveal">
-        <div class="eyebrow" data-i18n="engine_eyebrow">Growth systems — one input into the bigger picture</div>
-        <h2 class="display" data-i18n="engine_h2">Six services. One fixed price. Visibility handled, so the automation has something to point at.</h2>
-        <p class="lead" data-i18n="engine_lead">Being findable is table stakes, not the whole strategy. This is the visibility layer — website, local SEO, socials — that feeds the automation and CRM system above with real inbound demand.</p>
+  <!-- THE GAP -->
+  <section class="sec gp" id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label b">The gap every local business is falling into</span>
+        <h2 class="h-l" data-split>Too small for big agencies. <em class="g">Too important to ignore.</em></h2>
+        <p class="lede" data-rv>Word of mouth built your business. Google scales it — if you show up when people search nearby.</p>
       </div>
-      <div class="engine-list">
-        <article class="engine-row reveal">
-          <div class="engine-icon">W</div>
-          <div>
-            <h3 data-i18n="eng1_h">Website that converts visitors into customers</h3>
-            <p data-i18n="eng1_p">Live in 7 days. Mobile-first. One-tap contact. Location pages for every area you serve. Real photos of your business. Not a template — a sales machine built around what your customers are actually looking for.</p>
-          </div>
-          <span class="engine-chip">Foundation</span>
-        </article>
-        <article class="engine-row reveal">
-          <div class="engine-icon">M</div>
-          <div>
-            <h3 data-i18n="eng2_h">Google Maps — where local customers actually search</h3>
-            <p data-i18n="eng2_p">Full Google Business Profile setup. Local directory citations. Weekly posts. Menu and service updates. The difference between being found first and not being found at all — in your city, your neighbourhood, your street.</p>
-          </div>
-          <span class="engine-chip">Visibility</span>
-        </article>
-        <article class="engine-row reveal">
-          <div class="engine-icon">R</div>
-          <div>
-            <h3 data-i18n="eng3_h">Review system that runs while you work</h3>
-            <p data-i18n="eng3_p">An automated message after every visit, booking, or purchase. QR card for your counter. Response templates ready. Our clients average 2+ new Google reviews every week — without thinking about it.</p>
-          </div>
-          <span class="engine-chip">Proof</span>
-        </article>
-        <article class="engine-row reveal">
-          <div class="engine-icon">A</div>
-          <div>
-            <h3 data-i18n="eng4_h">Google Ads that bring in customers fast</h3>
-            <p data-i18n="eng4_p">"Best café nearby", "salon near me", "where to eat tonight" — high-intent searches from people ready to spend. We run targeted local campaigns while organic SEO builds in the background. You share what you know; we handle the rest.</p>
-          </div>
-          <span class="engine-chip">Speed</span>
-        </article>
-        <article class="engine-row reveal">
-          <div class="engine-icon">S</div>
-          <div>
-            <h3 data-i18n="eng5_h">Social media growth — consulting, not content</h3>
-            <p data-i18n="eng5_p">Instagram, Facebook, TikTok — wherever your customers spend time. We work as your consultants, not your content team: we audit your accounts, study what's working for competitors in your area, and give you a clear growth plan — what to post, how often, which formats to lean on, and how to turn followers into paying customers. Regular strategy sessions and performance reviews keep you on track. You stay in control of your own voice and your own accounts; we give you the direction to grow them.</p>
-          </div>
-          <span class="engine-chip">Strategy</span>
-        </article>
-        <article class="engine-row reveal">
-          <div class="engine-icon">AI</div>
-          <div>
-            <h3 data-i18n="eng6_h">AI automation — Telegram & WhatsApp bots that work 24/7</h3>
-            <p data-i18n="eng6_p">While you're serving customers, your AI bot is handling the rest. We build and deploy intelligent bots for Telegram and WhatsApp that book appointments, answer FAQs, collect customer details, send reminders, and follow up automatically — in your language, in your tone, around the clock. No missed enquiries. No manual back-and-forth.</p>
-            <div class="engine-sub-chips">
-              <span data-i18n="chip_appt">Appointment booking</span>
-              <span data-i18n="chip_faq">Auto-replies & FAQs</span>
-              <span data-i18n="chip_cust">Customer management</span>
-              <span data-i18n="chip_rem">Reminders & follow-ups</span>
-              <span data-i18n="chip_tgwa">Telegram & WhatsApp</span>
-            </div>
-            <a href="/automation/" style="display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding-block:5px;color:var(--brass-2);font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;font-weight:900" data-i18n="eng_link">See the full automation breakdown ↗</a>
-          </div>
-          <span class="engine-chip">Automation</span>
-        </article>
+      <div class="gp-stats">
+        <div class="gp-stat" data-rv><strong class="g">89%</strong><h3>of searches happen on a mobile phone</h3><p>Customers search before they visit. If you don't look credible in seconds, they pick someone who does.</p></div>
+        <div class="gp-stat" data-rv><strong class="g">Most</strong><h3>local businesses have no digital presence at all</h3><p>In fast-growing cities most small businesses still aren't online. Whoever gets there first owns local search.</p></div>
+        <div class="gp-stat" data-rv><strong class="brass">60–85%</strong><h3>less than the same ads cost in the West</h3><p>Ads, social reach and local SEO cost 60–85% less than in Western Europe or North America, with faster-growing audiences.</p></div>
+      </div>
+      <div class="gaps">
+        <article class="gap" data-rv><span class="label b">Why they walk past you</span><h3>No website, or a bad one</h3><p>Customers check you online first. A slow, dated or missing site loses them before you say a word.</p></article>
+        <article class="gap" data-rv><span class="label b">Why they walk past you</span><h3>Invisible on Google Maps</h3><p>The top 3 map results get 80% of the clicks. If you're not there, customers don't know you exist.</p></article>
+        <article class="gap" data-rv><span class="label b">Why they walk past you</span><h3>No reviews working for you</h3><p>40 reviews beats 4, every time. Every happy customer who never leaves one is a missed sale.</p></article>
+        <article class="gap" data-rv><span class="label b">Why they walk past you</span><h3>Agencies that go quiet after month one</h3><p>Most agencies take the monthly fee and go quiet. We reply within 24 hours, every time.</p></article>
+        <article class="gap" data-rv><span class="label b">Why they walk past you</span><h3>No social presence keeping you top of mind</h3><p>Your competitors post every day and stay top of mind. Most local businesses run social with no plan.</p></article>
+        <article class="gap" data-rv><span class="label b">Why they walk past you</span><h3>Enquiries that never get a reply — or get one too late</h3><p>Customers expect a reply in minutes. An AI bot answers every enquiry instantly — even at midnight.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section smm" id="social">
-    <div class="container smm-grid">
-      <div class="smm-left reveal">
-        <div class="eyebrow" data-i18n="smm_eyebrow">Social media growth consulting</div>
-        <h2 class="display" data-i18n="smm_h2">Your brand, growing with a plan.</h2>
-        <p class="lead" data-i18n="smm_lead">Most local businesses know they should be posting — they just don't know what actually works. We act as your social media consultants: we show you where to focus, what to post, and how to turn attention into customers. You run the accounts; we give you the strategy behind them.</p>
-        <div data-i18n="smm_quote" class="smm-quote">The best content comes from you.<br><span>We show you how to make it grow.</span></div>
+  <!-- AUTOMATION -->
+  <section class="sec" id="automation">
+    <div class="wrap split">
+      <div class="split-l">
+        <span class="label b">AI automation</span>
+        <h2 class="h-l" data-split>Your business replies <em class="y">before you even look at your phone.</em></h2>
+        <p class="copy">Our AI bots answer every Telegram and WhatsApp message instantly, in your voice, 24 hours a day.</p>
+        <div class="badges"><span>Telegram Bot</span><span>WhatsApp Bot</span><span>24 / 7 Active</span></div>
       </div>
-      <div class="reveal">
-        <div class="smm-pillar-grid">
-          <div class="smm-pillar">
-            <div class="smm-pillar-icon">IGR</div>
-            <h3 data-i18n="smm1_h">Instagram & Reels</h3>
-            <p data-i18n="smm1_p">Guidance on the right mix of feed posts, Stories, and Reels for your business — and what to change to grow your following in your city.</p>
-          </div>
-          <div class="smm-pillar">
-            <div class="smm-pillar-icon">FB</div>
-            <h3 data-i18n="smm2_h">Facebook</h3>
-            <p data-i18n="smm2_p">A page review and a clear plan for events, offers, and community posts — so your regulars stay connected and new customers get curious.</p>
-          </div>
-          <div class="smm-pillar">
-            <div class="smm-pillar-icon">TIK</div>
-            <h3 data-i18n="smm3_h">TikTok</h3>
-            <p data-i18n="smm3_p">Advice on the short-video ideas, hooks, and trends that suit your business — the kind local people actually watch and share.</p>
-          </div>
-          <div class="smm-pillar">
-            <div class="smm-pillar-icon">KPI</div>
-            <h3 data-i18n="smm4_h">Audits & reviews</h3>
-            <p data-i18n="smm4_p">We audit your accounts, benchmark you against local competitors, and review your numbers with you regularly — so you always know what's working and what to do next.</p>
-          </div>
-          <div class="smm-how">
-            <span data-i18n="smm_how_l" class="smm-how-label">How the consulting works</span>
-            <p data-i18n="smm_how_p">We start with an audit of your accounts and your local competition. You get a clear growth plan — what to post, how often, and on which platforms. Then we meet regularly to review the results and adjust. You do the posting; we make sure it's pointed in the right direction.</p>
-          </div>
+      <div>
+        <div class="rows">
+          <div class="row" data-rv><span class="label b">Booking</span><div><h3>Appointment Booking</h3><p>Customers pick a time and get an instant confirmation — no work from you.</p></div></div>
+          <div class="row" data-rv><span class="label b">Replies</span><div><h3>Auto-Replies &amp; FAQs</h3><p>Hours, prices, location, availability — answered instantly, every time.</p></div></div>
+          <div class="row" data-rv><span class="label b">CRM</span><div><h3>Customer Management</h3><p>Every enquiry captured, logged and tagged automatically. No lead slips through.</p></div></div>
+          <div class="row" data-rv><span class="label b">Follow-up</span><div><h3>Reminders &amp; Follow-ups</h3><p>Reminders the day before, and follow-ups that ask for a review or bring customers back.</p></div></div>
+        </div>
+        <div class="note" data-rv><span class="label b">Works on Telegram &amp; WhatsApp</span><p>We build for both, with your branding and full setup included. You just share it with customers.</p></div>
+        <div class="btn-row" data-rv><a href="/automation/" class="btn">See the full automation stack ↗</a><a href="#segments" class="btn ghost">Find your segment</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="sec" id="social">
+    <div class="wrap split">
+      <div class="split-l">
+        <span class="label b">Social media growth consulting</span>
+        <h2 class="h-l" data-split>Your brand, <em class="g">growing with a plan.</em></h2>
+        <p class="copy">Most local businesses don't know what works on social. We show you where to focus and what to post — you run the accounts, we give you the strategy.</p>
+        <p class="quote">The best content comes from you.<span>We show you how to make it grow.</span></p>
+      </div>
+      <div>
+        <div class="rows">
+          <div class="row" data-rv><span class="label b">Instagram</span><div><h3>Instagram &amp; Reels</h3><p>The right mix of posts, Stories and Reels to grow your following locally.</p></div></div>
+          <div class="row" data-rv><span class="label b">Facebook</span><div><h3>Facebook</h3><p>A page review and a plan for events, offers and community posts.</p></div></div>
+          <div class="row" data-rv><span class="label b">TikTok</span><div><h3>TikTok</h3><p>Short-video ideas, hooks and trends that local people actually watch.</p></div></div>
+          <div class="row" data-rv><span class="label b">Reviews</span><div><h3>Audits &amp; reviews</h3><p>Regular audits and competitor benchmarks, so you know what's working.</p></div></div>
+        </div>
+        <div class="note" data-rv><span class="label b">How the consulting works</span><p>We audit your accounts and competitors, give you a growth plan, then review results with you regularly. You post; we keep it on track.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label b">What every great local business website does</span>
+        <h2 class="h-l" data-split>Three questions. Seven seconds. <em class="y">One shot.</em></h2>
+        <p class="lede" data-rv>Can I trust you? Are you near me? How do I reach you? Your site answers all three in the first scroll.</p>
+      </div>
+      <div class="pf">
+        <div class="pf-case" data-rv>
+          <span class="label">The site we build</span>
+          <h3>Your site closes the sale before the customer walks in.</h3>
+          <p>Real photos, live Google reviews, current hours and a booking button that follows the scroll — what top local businesses have, without the agency price.</p>
+        </div>
+        <div class="pf-stats">
+          <div class="pf-stat" data-rv><strong>7s</strong><div><b>To earn or lose their trust</b><p>Visitors decide in 7 seconds. Most local sites fail before a word is read.</p></div></div>
+          <div class="pf-stat" data-rv><strong>3</strong><div><b>Questions every customer needs answered</b><p>Trust, location, contact. Answer all three or lose them.</p></div></div>
+          <div class="pf-stat" data-rv><strong>1</strong><div><b>Thing we optimise every page for</b><p>Customers. Not pageviews or bounce rate — every decision points there.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section ai-auto" id="automation">
-    <div class="container ai-auto-grid">
-      <div class="ai-auto-left reveal">
-        <div class="eyebrow" data-i18n="aiauto_eyebrow">AI automation</div>
-        <h2 class="display" data-i18n="aiauto_h2">Your business replies before you even look at your phone.</h2>
-        <p class="lead" data-i18n="aiauto_p">Most customers message a business and expect a reply in minutes. If they don't get one, they move on. Our AI bots handle every conversation on Telegram and WhatsApp — instantly, accurately, and in your voice — 24 hours a day.</p>
-        <div class="ai-platforms">
-          <div data-i18n="aiauto_b1" class="ai-platform-badge"><span class="dot"></span>Telegram Bot</div>
-          <div data-i18n="aiauto_b2" class="ai-platform-badge"><span class="dot"></span>WhatsApp Bot</div>
-          <div data-i18n="aiauto_b3" class="ai-platform-badge"><span class="dot"></span>24 / 7 Active</div>
-        </div>
+  <!-- HOW WE WORK -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label b">How we work</span>
+        <h2 class="h-l" data-split>Every system is <em class="g">scoped to your business.</em></h2>
+        <p class="lede" data-rv>No off-the-shelf packages. We find the manual work, design the system that removes it, and quote a fixed price to build and run it.</p>
       </div>
-      <div class="reveal">
-        <div class="ai-bot-grid">
-          <div class="ai-bot-card">
-            <div class="ai-bot-icon">APT</div>
-            <h3 data-i18n="bot1_h">Appointment Booking</h3>
-            <p data-i18n="bot1_p">Customers pick a time, confirm their details, and get an instant booking confirmation — all without you doing a thing.</p>
-          </div>
-          <div class="ai-bot-card">
-            <div class="ai-bot-icon">FAQ</div>
-            <h3 data-i18n="bot2_h">Auto-Replies & FAQs</h3>
-            <p data-i18n="bot2_p">Opening hours, prices, location, availability — the bot answers the questions you answer ten times a day, every time.</p>
-          </div>
-          <div class="ai-bot-card">
-            <div class="ai-bot-icon">CRM</div>
-            <h3 data-i18n="bot3_h">Customer Management</h3>
-            <p data-i18n="bot3_p">New enquiries are captured, logged, and tagged automatically. No lead falls through the cracks, even during your busiest hours.</p>
-          </div>
-          <div class="ai-bot-card">
-            <div class="ai-bot-icon">RMD</div>
-            <h3 data-i18n="bot4_h">Reminders & Follow-ups</h3>
-            <p data-i18n="bot4_p">Automatic appointment reminders sent the day before. Follow-up messages after visits to ask for a review or bring customers back.</p>
-          </div>
-          <div class="ai-bot-full">
-            <div data-i18n="bot_full_l" class="ai-bot-full-label">Works on Telegram & WhatsApp</div>
-            <p data-i18n="bot_full_p">Both platforms are where your customers already are. We build bots for both — with a consistent voice, your branding, and full setup included. You just share it with your customers and we handle everything else.</p>
-          </div>
-        </div>
-        <div class="reveal" style="margin-top:28px">
-          <a href="/automation/" class="btn btn-primary magnetic">See the full automation stack →</a>
-          <a href="#segments" class="btn btn-ghost" style="margin-left:12px">Find your segment →</a>
-        </div>
+      <div class="steps">
+        <div class="step" data-rv><span class="label b">First</span><h3 class="h-m">We map it</h3><p>A call to understand your business, your bottlenecks, and where hours are disappearing. No cost, no pressure.</p></div>
+        <div class="step" data-rv><span class="label b">Then</span><h3 class="h-m">We scope it</h3><p>A clear plan: what we'll build, what it removes, the expected return and a fixed price.</p></div>
+        <div class="step" data-rv><span class="label b">After</span><h3 class="h-m">We build &amp; run it</h3><p>We build, test, hand it over working, and keep improving it.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section proof">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow" data-i18n="proof_eyebrow">What every great local business website does</div>
-          <h2 class="display" data-i18n="proof_h2">Three questions. Seven seconds. One shot.</h2>
+      <div class="cta-line" data-rv><a href="#contact" class="btn">Book a call ↗</a><span>Tell us what's slowing you down. We'll tell you if we can fix it.</span></div>
+      <div class="tier">
+        <div class="tier-l" data-rv>
+          <span class="label b">Start smaller</span>
+          <h3 class="h-l">Just need a website first?</h3>
+          <p class="copy">Just need to be found online? Start here and add automation when you're ready.</p>
         </div>
-        <p data-i18n="proof_p">Every visitor is deciding: do I trust this place? Is it near me? How do I reach them? Your site answers all three in the first scroll — or they're gone.</p>
-      </div>
-
-      <div class="proof-grid">
-        <article class="case-card reveal">
-          <div class="case-visual">
-            <div data-i18n="case_bubble" class="case-bubble">Book a table — one tap, always visible</div>
-            <div class="device">
-              <div class="device-label"><span></span> Coffee & Brunch · City Centre</div>
-              <h3>Best brunch in the neighbourhood — open now</h3>
-              <div class="device-line"></div>
-              <div class="device-line"></div>
-              <div class="device-line short"></div>
-              <div class="device-btn"></div>
-            </div>
-          </div>
-          <div>
-            <h3 data-i18n="case_h">Your site closes the sale before the customer walks in.</h3>
-            <p data-i18n="case_p">Real photos of your space and product. Google reviews shown automatically. Opening hours updated. A contact or booking button that follows them as they scroll. This is what the top-ranked local business in your area has. We build it for you — fast, affordable, and without the big-agency price tag.</p>
-          </div>
-        </article>
-        <aside class="stat-stack reveal">
-          <div class="stat-item">
-            <strong>7s</strong>
-            <span data-i18n="stat1_s">To earn or lose their trust</span>
-            <p data-i18n="stat1_p">In 7 seconds a visitor decides to stay or leave. Most local business websites fail before a word is read.</p>
-          </div>
-          <div class="stat-item">
-            <strong>3</strong>
-            <span data-i18n="stat2_s">Questions every customer needs answered</span>
-            <p data-i18n="stat2_p">Do I trust this business? Is it near me? How do I contact them right now? Answer all three — or lose them.</p>
-          </div>
-          <div class="stat-item">
-            <strong>1</strong>
-            <span data-i18n="stat3_s">Thing we optimise every page for</span>
-            <p data-i18n="stat3_p">Customers. Not pageviews, not time on site, not bounce rate. Every decision on your site points to one outcome.</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  
-
-  <section class="section pricing" id="pricing">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">How we work</div>
-          <h2 class="display">Every system is scoped to your business.</h2>
-        </div>
-        <p>We don't sell packages off a shelf. We look at where the manual work actually is, design the system that removes it, and quote you a fixed price for building and running it. What it costs depends on what you need — a single workflow or a full operating system.</p>
-      </div>
-
-      <div class="engagement-flow reveal">
-        <div class="eng-step">
-          <div class="eng-num">01</div>
-          <h3>We map it</h3>
-          <p>A call to understand your business, your bottlenecks, and where hours are disappearing. No cost, no pressure.</p>
-        </div>
-        <div class="eng-step">
-          <div class="eng-num">02</div>
-          <h3>We scope it</h3>
-          <p>You get a clear plan: what we'll build, what it removes, the expected return, and a fixed price. You decide from there.</p>
-        </div>
-        <div class="eng-step">
-          <div class="eng-num">03</div>
-          <h3>We build & run it</h3>
-          <p>We build the system, test it, hand it over working, and keep improving it. You get the outcome, not a pile of half-finished automations.</p>
-        </div>
-      </div>
-
-      <div class="eng-cta reveal">
-        <a href="#contact" class="btn btn-primary magnetic">Book a call</a>
-        <span class="eng-cta-note">Tell us what's slowing you down. We'll tell you if we can fix it.</span>
-      </div>
-
-      <div class="entry-tier reveal">
-        <div class="entry-head">
-          <div class="eyebrow">Start smaller</div>
-          <h3>Just need a website first?</h3>
-          <p>Not every business is ready for a full system on day one. If you just need to be found online and look credible doing it, start here — and grow into the automation work when you're ready.</p>
-        </div>
-        <article class="plan entry-plan">
-          <div class="plan-badge">One-time</div>
-          <h3>Website Build</h3>
-          <div class="price">$199 <small>one-off</small></div>
+        <article class="plan" data-rv>
+          <span class="label">One-time</span>
+          <h3 class="h-m">Website Build</h3>
+          <div class="price y">$199 <small>one-off</small></div>
           <p>A professional website that loads fast, looks credible, and works on every phone — live in 7 days.</p>
-          <ul>
-            <li>5-page professional website</li>
-            <li>Google Business Profile setup</li>
-            <li>Basic local SEO</li>
-            <li>Contact form + WhatsApp button</li>
-            <li>Mobile-first design</li>
-          </ul>
-          <a href="#contact" class="btn btn-dark">Get the site →</a>
+          <ul><li>5-page professional website</li><li>Google Business Profile setup</li><li>Basic local SEO</li><li>Contact form + WhatsApp button</li><li>Mobile-first design</li></ul>
+          <a href="#contact" class="btn">Get the site ↗</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section faq" id="faq">
-    <div class="container faq-grid">
-      <div class="faq-title reveal">
-        <div class="eyebrow" data-i18n="faq_eyebrow">No nonsense</div>
-        <h2 class="display" data-i18n="faq_h2">Questions every business owner asks us.</h2>
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap fq">
+      <div class="split-l">
+        <span class="label b">No nonsense</span>
+        <h2 class="h-l" data-split>Questions <em class="y">every business owner</em> asks us.</h2>
       </div>
-      <div class="faq-list reveal">
-        <div class="faq-item open">
-          <button class="faq-q" type="button" data-i18n="faq_q1">Why not just use a local web agency?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Most agencies charge premium prices to fund large teams, fancy offices, and account managers. We specialise exclusively in local small businesses and productize everything — that's how we keep costs fair and still deliver results that larger agencies charge multiples more for.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q2">How fast can it go live?<span class="faq-plus">+</span></button>
-          <div class="faq-a">7 days from when you send us your details, photos, and business info. We've done this enough times that there's no guesswork — a live, professional site in one week, not six.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q3">Does SEO take months?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Google Maps results can appear in 2–6 weeks. Organic search rankings take 3–6 months — that's honest. Anyone promising page 1 in 2 weeks is lying. We tell you exactly what to expect for your specific business type and location.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q4">What if I already have a site?<span class="faq-plus">+</span></button>
-          <div class="faq-a">We can work with it — if it's structurally solid. We'll audit it first and be straight with you. If it loads slowly, isn't mobile-friendly, or has poor structure, we'll explain why a clean rebuild costs less in the long run. No pressure.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q5">Do you post on social media for us?<span class="faq-plus">+</span></button>
-          <div class="faq-a">No — our social media service is consulting only. We audit your accounts, study your local competition, and give you a clear growth plan: what to post, how often, and on which platforms. Then we review the results with you regularly and adjust. You keep full control of your accounts and your voice; we give you the strategy. We advise on Instagram, Facebook, and TikTok depending on your plan.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q6">How does the Telegram and WhatsApp bot actually work?<span class="faq-plus">+</span></button>
-          <div class="faq-a">We build a custom AI bot connected to your Telegram channel or WhatsApp business number. When a customer messages you, the bot replies instantly — answering FAQs, collecting their name and contact details, offering available appointment slots, and sending a confirmation. You get a notification when a new booking comes in. Everything is set up by us, tested, and handed over ready to use. No technical knowledge needed on your end.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q7">Is marketing something you do for us, or with us?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Both — and that's exactly what makes it work. You know your customers, your neighbourhood, and what makes your business special. We bring the digital tools, strategy, and execution. The best results come when we work together: you share the inside knowledge, we amplify it online.</div>
-        </div>
+      <div class="fq-list" data-rv>
+        <details open><summary>Why not just use a local web agency?</summary><p class="fq-a">We work only with local small businesses and productize everything, so prices stay fair.</p></details>
+        <details><summary>How fast can it go live?</summary><p class="fq-a">7 days from when you send your details and photos.</p></details>
+        <details><summary>Does SEO take months?</summary><p class="fq-a">Google Maps results in 2–6 weeks; organic rankings in 3–6 months. Anyone promising page 1 in 2 weeks isn't being honest.</p></details>
+        <details><summary>What if I already have a site?</summary><p class="fq-a">If it's solid, yes. We'll audit it first and tell you straight if a rebuild would cost less long-term.</p></details>
+        <details><summary>Do you post on social media for us?</summary><p class="fq-a">No — it's consulting only. We audit your accounts, plan what to post and review results with you. You keep control of your accounts. We cover Instagram, Facebook and TikTok.</p></details>
+        <details><summary>How does the Telegram and WhatsApp bot actually work?</summary><p class="fq-a">We connect a custom bot to your Telegram or WhatsApp number. It answers FAQs, collects details, offers slots and confirms bookings, and you get notified. We set up and test everything — no tech skills needed.</p></details>
+        <details><summary>Is marketing something you do for us, or with us?</summary><p class="fq-a">Both. You know your customers; we bring the tools and strategy. The best results come from working together.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="final" id="contact">
-    <div class="container final-grid">
-      <div class="final-copy reveal">
-        <div class="eyebrow">Get started</div>
-        <h2 class="display">Tell us what's slowing you down.</h2>
-        <p class="lead">You don't need to know what to automate. Tell us where the manual work is heaviest — the follow-ups, the data entry, the calls you keep missing — and we'll tell you exactly what a system would fix, how long it takes, and what it costs. A straight answer, not a sales pitch.</p>
-        <a href="tel:+918968806535" class="btn btn-ghost">Prefer a call? Reach us directly</a>
-        <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20talk%20about%20automating%20our%20business" class="btn btn-ghost" target="_blank" rel="noopener">Or message us on WhatsApp</a>
-      </div>
-
-      <form class="audit-form reveal" action="https://formsubmit.co/sales@clannco.com" method="POST" onsubmit="var b=this.querySelector('button'); b.textContent='Sending…'; b.disabled=true;">
-        <input type="hidden" name="_subject" value="New enquiry — Clannco website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <h3>Start the conversation</h3>
-        <div class="form-grid">
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" type="text" name="name" placeholder="Your name" required>
+  <!-- CONTACT -->
+  <section class="sec ct" id="contact">
+    <div class="wrap">
+      <span class="label b">Get started</span>
+      <h2 class="h-xl ct-title" data-split>Tell us what's <em class="y">slowing you down.</em></h2>
+      <div class="ct-grid">
+        <div class="ct-l" data-rv>
+          <p class="copy">You don't need to know what to automate. Tell us where the manual work is heaviest and we'll tell you what a system would fix, how long it takes and what it costs.</p>
+          <div class="ct-direct">
+            <a href="tel:+918968806535">Prefer a call? Reach us directly <span>↗</span></a>
+            <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20talk%20about%20automating%20our%20business" target="_blank" rel="noopener">Or message us on WhatsApp <span>↗</span></a>
+            <a href="mailto:sales@clannco.com">sales@clannco.com <span>↗</span></a>
           </div>
-          <div class="field">
-            <label for="f-business_type">Business type</label>
+        </div>
+        <form class="form" data-rv action="https://formsubmit.co/sales@clannco.com" method="POST" onsubmit="var b=this.querySelector('button'); b.textContent='Sending…'; b.disabled=true;">
+          <input type="hidden" name="_subject" value="New enquiry — Clannco website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <h3>Start the conversation</h3>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" placeholder="Your name" required></div>
+          <div class="field"><label for="f-business_type">Business type</label>
             <select id="f-business_type" name="business_type" required>
               <option value="">What kind of business?</option>
-              <option>Real estate acquisitions</option>
-              <option>Property management</option>
-              <option>Title company</option>
-              <option>Real estate investor</option>
-              <option>Professional services (legal, accounting, consulting)</option>
-              <option>Agency</option>
-              <option>Other business</option>
-            </select>
-          </div>
-          <div class="field field-wide">
-            <label for="f-bottleneck">What's slowing you down?</label>
-            <input id="f-bottleneck" type="text" name="bottleneck" placeholder="e.g. missed follow-ups, manual data entry, no-shows..." required>
-          </div>
-          <div class="field field-wide">
-            <label for="f-website">Website (optional)</label>
-            <input id="f-website" type="text" name="website" placeholder="Paste a link if you have one">
-          </div>
-          <button class="btn btn-primary magnetic" type="submit">Send my details →</button>
-        </div>
-      </form>
+              <option>Real estate acquisitions</option><option>Property management</option><option>Title company</option><option>Real estate investor</option>
+              <option>Professional services (legal, accounting, consulting)</option><option>Agency</option><option>Other business</option>
+            </select></div>
+          <div class="field wide"><label for="f-bottleneck">What's slowing you down?</label><input id="f-bottleneck" type="text" name="bottleneck" placeholder="e.g. missed follow-ups, manual data entry, no-shows..." required></div>
+          <div class="field wide"><label for="f-website">Website (optional)</label><input id="f-website" type="text" name="website" placeholder="Paste a link if you have one"></div>
+          <button class="btn" type="submit">Send my details ↗</button>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
-<a href="#contact" class="btn float-cta">Book a call ↗</a>
-
-<a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05 2C6.51 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.95 9.95 0 0 0 12.05 22c5.54 0 10.03-4.48 10.03-10S17.59 2 12.05 2zm0 18.31c-1.65 0-3.2-.44-4.53-1.22l-.325-.192-3.005.784.802-2.93-.212-.302A8.29 8.29 0 0 1 3.72 12c0-4.6 3.73-8.31 8.33-8.31 4.6 0 8.33 3.71 8.33 8.31 0 4.6-3.73 8.31-8.33 8.31z"/></svg>
-</a>
-
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand-col">
-      <a href="/" class="logo footer-logo" aria-label="Clannco home">
-        <span class="logo-mark"><svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">
-          <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-            <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-            <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-            <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-            <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-            <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-          </g>
-        </svg></span>
-        <span>Clannco</span>
-      </a>
-      <p class="footer-tag">AI Automation &amp; Operational Intelligence</p>
-      <a href="#contact" class="btn btn-primary magnetic">Book a call ↗</a>
+<footer class="ft">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="/" class="nv-logo" aria-label="Clannco home"><svg class="logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/><path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/><circle class="logo-pin-fill" cx="540" cy="478" r="62"/><path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/><path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/></svg><span>Clannco</span></a>
+      <p>AI Automation &amp; Operational Intelligence</p>
+      <a href="#contact" class="btn">Book a call ↗</a>
     </div>
-    <nav class="footer-col" aria-label="Footer">
-      <span class="footer-head">Explore</span>
-      <a href="/automation/" data-i18n="nav_automation">Automation</a>
-      <a href="#segments" data-i18n="nav_segments">Segments</a>
-      <a href="#system" data-i18n="nav_system">Growth Systems</a>
-      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
-      <a href="#contact">Book a call</a>
+    <nav class="ft-col" aria-label="Footer">
+      <span class="label">Explore</span>
+      <a href="/automation/">Automation</a><a href="#segments">Segments</a><a href="#work">Work</a><a href="#system">Growth Systems</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
-    <div class="footer-col">
-      <span class="footer-head">Contact</span>
-      <a href="tel:+918968806535">+91 89688 06535</a>
-      <a href="mailto:sales@clannco.com">sales@clannco.com</a>
+    <div class="ft-col">
+      <span class="label">Contact</span>
+      <a href="tel:+918968806535">+91 89688 06535</a><a href="mailto:sales@clannco.com">sales@clannco.com</a>
       <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">WhatsApp us</a>
     </div>
-    <div class="footer-col">
-      <span class="footer-head">Legal</span>
+    <div class="ft-col">
+      <span class="label">Legal</span>
       <a href="/terms">Terms &amp; Conditions</a>
     </div>
   </div>
-  <div class="container footer-bottom">
-    <span>© 2026 Clannco · AI Automation & Operational Intelligence</span>
-    <a href="#top" class="footer-top-link">Back to top ↑</a>
-  </div>
-  <div class="footer-mark" aria-hidden="true">Clannco</div>
+  <div class="ft-mark" aria-hidden="true">Clann<b>co</b></div>
+  <div class="ft-bottom"><span>© 2026 Clannco · AI Automation &amp; Operational Intelligence</span><a href="#top">Back to top ↑</a></div>
 </footer>
-</div>
+
+<a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" class="wa" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>
+</a>
 
 <script src="/assets/js/vendor/gsap-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/ScrollTrigger-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/lenis-1.1.14.min.js"></script>
 <script src="/assets/js/vendor/SplitText-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/CustomEase-3.13.0.min.js"></script>
-<script src="/assets/js/vendor/Flip-3.13.0.min.js"></script>
-<script src="/assets/js/vendor/barba-2.10.3.umd.js"></script>
-<script type="module" src="/assets/js/app.js"></script>
+<script type="module" src="/assets/js/home/home.js"></script>
 </body>
 </html>

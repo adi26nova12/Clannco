@@ -49,805 +49,322 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&family=Barlow+Condensed:wght@700;900&family=JetBrains+Mono:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/clannco.css">
-<link rel="stylesheet" href="/assets/css/vertical.css" data-page-css>
-<link rel="stylesheet" href="/assets/css/motion.css">
-<link rel="stylesheet" href="/assets/css/os.css">
-<link rel="modulepreload" href="/assets/js/app.js">
-<link rel="modulepreload" href="/assets/js/core/ui.js">
-<link rel="modulepreload" href="/assets/js/core/env.js">
-<link rel="modulepreload" href="/assets/js/core/main.js">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-v2.css">
+<link rel="modulepreload" href="/assets/js/home/page.js">
+<link rel="modulepreload" href="/assets/js/home/sections.js">
+<link rel="modulepreload" href="/assets/js/home/trail.js">
 <link rel="modulepreload" href="/assets/js/core/gsap-setup.js">
-<link rel="modulepreload" href="/assets/js/core/config.js">
 <link rel="modulepreload" href="/assets/js/core/scroll.js">
-<link rel="modulepreload" href="/assets/js/core/motion.js">
-<link rel="modulepreload" href="/assets/js/core/pointer.js">
-<link rel="modulepreload" href="/assets/js/core/intro.js">
-<link rel="modulepreload" href="/assets/js/scenes/network.js">
-<link rel="modulepreload" href="/assets/js/scenes/morph.js">
-<link rel="modulepreload" href="/assets/js/core/transitions.js">
-<link rel="modulepreload" href="/assets/js/core/hud.js">
-<link rel="modulepreload" href="/assets/js/core/stage-director.js">
-<link rel="modulepreload" href="/assets/js/core/sections.js">
+<link rel="modulepreload" href="/assets/js/core/env.js">
 <script>
-  document.documentElement.classList.add('has-js', 'hero-wait');
-  // Repeat visits in a session skip the preloader; decided before first paint so it never flashes.
-  try { if (sessionStorage.getItem('clannco:intro-seen') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}
-  // If the motion system never reports ready, fall back to plain, fully visible static content.
+  document.documentElement.classList.add('js');
+  // If the script never reports ready, show the plain, fully visible page.
   window.addEventListener('load', function () {
-    setTimeout(function () {
-      if (window.__clanncoReady) return;
-      document.documentElement.classList.remove('has-js');
-      var p = document.getElementById('preloader');
-      if (p) p.classList.add('done');
-    }, 3000);
+    setTimeout(function () { if (!window.__clanncoReady) document.documentElement.classList.remove('js'); }, 3000);
   });
 </script>
 </head>
-<body data-page="vertical" data-barba="wrapper">
+<body>
+<a class="skip" href="#services">Skip to content</a>
 
-<!-- PRELOADER -->
-<div class="preloader" id="preloader">
-  <div class="pre-inner">
-    <div class="pre-logo">
-      <svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true">
-        <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-          <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-          <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-          <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-          <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-          <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-        </g>
-      </svg>
-    </div>
-    <div class="pre-word">Clann<b>co</b></div>
-    <div class="pre-bar"><i></i></div>
-    <div class="pre-count">00</div>
+<header class="nv">
+  <a href="/" class="nv-logo" aria-label="Clannco home"><svg class="logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/><path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/><circle class="logo-pin-fill" cx="540" cy="478" r="62"/><path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/><path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/></svg><span>Clannco</span></a>
+  <div class="nv-right">
+    <a href="#contact" class="nv-a">Book a call</a>
+    <button class="nv-menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
   </div>
-</div>
+</header>
 
-
-<div data-barba="container" data-barba-namespace="vertical">
-<nav class="nav" id="nav">
-  <a href="/" class="logo">
-    <span class="logo-mark">
-      <svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">
-        <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-          <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-          <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-          <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-          <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-          <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-        </g>
-      </svg>
-    </span>
-    Clannco
-  </a>
-  <div class="nav-links">
-    <a href="/" data-i18n="nav_home">Home</a>
-    <a href="/#system" data-i18n="nav_services">Services</a>
-    <a href="/#pricing" data-i18n="nav_pricing">Pricing</a>
-    <div class="nav-dropdown" id="navAutoDropdown">
-      <button class="nav-drop-btn" id="navAutoBtn" type="button" aria-haspopup="true" aria-expanded="false">
-        <span data-i18n="nav_automation">Automation</span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="nav-drop-menu" id="navAutoMenu" role="menu">
-        <a href="/automation/" role="menuitem"><b>All Automation</b><span>Everything we build ↗</span></a>
-        <a href="/automation/real-estate" role="menuitem">Real Estate Acquisitions<span>Deal sourcing, scoring, CRM</span></a>
-        <a href="/automation/property-management" role="menuitem">Property Management<span>Tenants, maintenance, renewals</span></a>
-        <a href="/automation/title-companies" role="menuitem">Title Companies<span>Status, documents, closings</span></a>
-        <a href="/automation/real-estate-investors" role="menuitem">Real Estate Investors<span>Deal flow, market intel</span></a>
-        <a href="/automation/professional-services" role="menuitem">Professional Services<span>Intake, scheduling, CRM</span></a>
-        <a href="/automation/agencies" role="menuitem">Agencies<span>Reporting, routing, onboarding</span></a>
-      </div>
-    </div>
+<nav class="mn" id="menu" aria-label="Main">
+  <div class="mn-main">
+    <a href="/automation/">Automation</a>
+    <a href="/#segments">Segments</a>
+    <a href="/#work">Work</a>
+    <a href="/#system">Growth systems</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/#faq">FAQ</a>
+    <a href="#contact">Contact</a>
   </div>
-  <div class="nav-cluster">
-    <a href="#contact" class="btn btn-ghost magnetic"><span class="btn-label" data-i18n="nav_cta">Get started</span></a>
+  <div class="mn-side">
+    <span class="label b">Automation by industry</span>
+    <a href="/automation/real-estate">Real Estate Acquisitions<span>Deal sourcing, scoring, CRM</span></a>
+    <a href="/automation/property-management">Property Management<span>Tenants, maintenance, renewals</span></a>
+    <a href="/automation/title-companies">Title Companies<span>Status, documents, closings</span></a>
+    <a href="/automation/real-estate-investors">Real Estate Investors<span>Deal flow, market intel</span></a>
+    <a href="/automation/professional-services">Professional Services<span>Intake, scheduling, CRM</span></a>
+    <a href="/automation/agencies">Agencies<span>Reporting, routing, onboarding</span></a>
   </div>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/" data-i18n="nav_home">Home</a>
-  <a href="/#system" data-i18n="nav_services">Services</a>
-  <a href="/#pricing" data-i18n="nav_pricing">Pricing</a>
-  <div class="mobile-drop" id="mobileAutoDrop">
-    <button class="mobile-drop-btn" id="mobileAutoBtn" type="button" aria-expanded="false">
-      <span data-i18n="nav_automation_arrow">Automation ↗</span>
-      <svg class="mchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
-    <div class="mobile-drop-menu" id="mobileAutoMenu">
-      <a href="/automation/">All Automation</a>
-      <a href="/automation/real-estate">Real Estate Acquisitions</a>
-      <a href="/automation/property-management">Property Management</a>
-      <a href="/automation/title-companies">Title Companies</a>
-      <a href="/automation/real-estate-investors">Real Estate Investors</a>
-      <a href="/automation/professional-services">Professional Services</a>
-      <a href="/automation/agencies">Agencies</a>
-    </div>
-  </div>
-  <a href="#contact" data-i18n="nav_cta">Get started</a>
-</div>
-
-<main>
-
-  <!-- HERO -->
-  <section class="hero">
-    <canvas class="bg3d" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
-    <div class="container hero-inner">
-      <div class="hero-copy reveal">
-        <div class="hero-tag" data-i18n="hero_tag"><span></span> AI Automation · Available now</div>
-        <h1 class="display" data-i18n="hero_h1">
-          <span class="hl hl-1">Your business,</span>
-          <span class="hl hl-2"><span class="outline">running</span></span>
-          <span class="hl hl-3"><span class="brass">24/7.</span></span>
-        </h1>
-        <div class="hero-panel">
-          <p class="hero-lead" data-i18n="hero_lead">
-            While you're serving customers, your AI handles the rest. Telegram bots, WhatsApp assistants, clinic receptionists, salon booking agents — built, deployed, and managed by Clannco. No missed enquiries. No manual back-and-forth. Ever.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary magnetic" data-i18n="hero_cta1">Set up my automation</a>
-            <a href="#services" class="btn btn-ghost" data-i18n="hero_cta2">See what we build</a>
-          </div>
-          <p class="hero-note" data-i18n="hero_note">Setup in 5–7 days · Works on Telegram & WhatsApp · No tech skills needed</p>
-        </div>
-      </div>
-      <div class="chat-card reveal">
-        <div class="chat-inner">
-          <div class="chat-header">
-            <div class="chat-avatar">AI</div>
-            <div>
-              <div class="chat-name">Clannco Bot</div>
-              <div data-i18n="hero_chat_status" class="chat-status">Replying instantly · always online</div>
-            </div>
-            <div class="online-dot" style="margin-left:auto"></div>
-          </div>
-          <div class="chat-msgs">
-            <div class="msg">
-              <div class="bubble bubble-user">Salom! Ertaga soat 3da yozib olishim mumkinmi?</div>
-              <span class="msg-time">14:02</span>
-            </div>
-            <div class="msg user">
-              <div class="bubble bubble-bot">Assalomu alaykum! Ha, ertaga 15:00 bo'sh. Ismingizni qoldirsangiz, tayinlab qo'yaman. ✓</div>
-              <span class="msg-time">14:02</span>
-            </div>
-            <div class="msg">
-              <div class="bubble bubble-user">Dilnoza</div>
-              <span class="msg-time">14:03</span>
-            </div>
-            <div class="typing-row">
-              <div class="typing-bubble">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-          <div class="chat-badge" data-i18n="hero_chat_badge">
-            ⚡ Reply in under 2 seconds · In your customers’ language
-          </div>
-        </div>
-      </div>
+<main id="top">
+  <!-- HERO: this industry's panel from the homepage -->
+  <section class="sg-panel vp-hero">
+    <div class="sg-in th-hero" data-obj="building" data-flow="New message|AI replies|Booked|Reminder|Review request"></div>
+    <div class="sg-cap">
+      <span class="label b">AI Automation</span>
+      <h1 class="h-l"><span>Your business,</span> <span>running</span> <span class="y">24/7.</span></h1>
+      <p>While you serve customers, your AI handles the rest — bots, receptionists and booking agents built and managed by Clannco. No missed enquiries.</p>
+      <div class="btn-row"><a class="btn" href="#contact">Set up my automation ↗</a><a class="btn ghost" href="#services">See what we build</a></div>
+      <span class="vp-note">Setup in 5–7 days · Works on Telegram &amp; WhatsApp · No tech skills needed</span>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Telegram <b>↗</b></span><span>WhatsApp <b>↗</b></span><span>Clinics <b>↗</b></span><span>Salons <b>↗</b></span><span>Restaurants <b>↗</b></span><span>Auto bookings <b>↗</b></span><span>24/7 replies <b>↗</b></span><span>Lead capture <b>↗</b></span><span>Review automation <b>↗</b></span>
-      <span>Telegram <b>↗</b></span><span>WhatsApp <b>↗</b></span><span>Clinics <b>↗</b></span><span>Salons <b>↗</b></span><span>Restaurants <b>↗</b></span><span>Auto bookings <b>↗</b></span><span>24/7 replies <b>↗</b></span><span>Lead capture <b>↗</b></span><span>Review automation <b>↗</b></span>
-    </div>
-  </div>
-
-  <!-- MORPHING 3D SHOWCASE -->
-  <section class="morph-stage" aria-label="What we automate">
-    <div class="morph-sticky">
-      <canvas class="morph-canvas" aria-hidden="true"></canvas>
-      <div class="morph-head">
-        <div class="eyebrow">What we automate</div>
+  <!-- WHY -->
+  <section class="sec" id="why">
+    <div class="wrap vw">
+      <div>
+        <span class="label b">Why Clannco</span>
+        <h2 class="h-l" data-split>You're not paying for automation. <em class="g">You're paying to get your time back</em> — and we don't stop building until you do.</h2>
+        <p class="lede" data-rv>We don't walk away after launch. We monitor, fix and keep improving — your ROI is what we're paid for.</p>
       </div>
-      <div class="morph-captions">
-        <article class="morph-cap is-active">
-          <div data-i18n="m1_k" class="morph-kicker">01 — Telegram &amp; WhatsApp</div>
-          <h2 data-i18n="m1_h" class="display">Reply in two seconds, every time.</h2>
-          <p data-i18n="m1_p" class="lead">Bots that answer FAQs, book appointments and capture details — in your customers’ language, around the clock.</p>
-        </article>
-        <article class="morph-cap">
-          <div data-i18n="m2_k" class="morph-kicker">02 — Clinics</div>
-          <h2 data-i18n="m2_h" class="display">Your front desk, running 24 hours.</h2>
-          <p data-i18n="m2_p" class="lead">An AI receptionist that books, reschedules and reminds patients, and escalates the urgent cases to your staff.</p>
-        </article>
-        <article class="morph-cap">
-          <div data-i18n="m3_k" class="morph-kicker">03 — Salons &amp; spas</div>
-          <h2 data-i18n="m3_h" class="display">Never lose a booking to a missed message.</h2>
-          <p data-i18n="m3_p" class="lead">Handles which master is free, what a service costs, and the next open slot — while you're with a client.</p>
-        </article>
-        <article class="morph-cap">
-          <div data-i18n="m4_k" class="morph-kicker">04 — Booking</div>
-          <h2 data-i18n="m4_h" class="display">A calendar that never double-books.</h2>
-          <p data-i18n="m4_p" class="lead">Real-time scheduling across Telegram, WhatsApp and your site, with reminder sequences sent automatically.</p>
-        </article>
-        <article class="morph-cap">
-          <div data-i18n="m5_k" class="morph-kicker">05 — Reviews</div>
-          <h2 data-i18n="m5_h" class="display">Turn every visit into a 5-star review.</h2>
-          <p data-i18n="m5_p" class="lead">An automatic request after each appointment, with a one-tap link — 3 to 5 new Google reviews a week.</p>
-        </article>
-        <article class="morph-cap">
-          <div data-i18n="m6_k" class="morph-kicker">06 — Leads</div>
-          <h2 data-i18n="m6_h" class="display">No enquiry ever slips through.</h2>
-          <p data-i18n="m6_p" class="lead">Every lead captured, qualified and followed up until they convert or opt out — with a weekly report to you.</p>
-        </article>
+      <div class="vc" data-rv>
+          <div class="vc-top"><b>Clannco Bot</b><span class="label">Sample</span></div>
+          <div class="vc-chat"><p>Salom! Ertaga soat 3da yozib olishim mumkinmi?</p><p class="bot">Assalomu alaykum! Ha, ertaga 15:00 bo'sh. Ismingizni qoldirsangiz, tayinlab qo'yaman. ✓</p><p>Dilnoza</p></div>
+          <p class="vc-note">Reply in under 2 seconds · In your customers’ language</p>
       </div>
-      <div class="morph-steps">
-        <button class="morph-step is-active" type="button" data-i="0">01</button>
-        <button class="morph-step" type="button" data-i="1">02</button>
-        <button class="morph-step" type="button" data-i="2">03</button>
-        <button class="morph-step" type="button" data-i="3">04</button>
-        <button class="morph-step" type="button" data-i="4">05</button>
-        <button class="morph-step" type="button" data-i="5">06</button>
-      </div>
-      <div class="morph-hint">Scroll to explore ↓</div>
+      <div class="badges" data-rv><span>Telegram</span><span>WhatsApp</span><span>Clinics</span><span>Salons</span><span>Restaurants</span><span>Auto bookings</span><span>24/7 replies</span><span>Lead capture</span><span>Review automation</span></div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <div class="services-intro container" id="services">
-    <div class="services-intro-head reveal">
-      <div class="eyebrow">What we build</div>
-      <h2 class="display">Seven systems. One team. Everything automated.</h2>
-      <p class="lead">Every system below is custom-built around how your business actually works, tested before going live, and handed over ready to use — including a custom CRM interface that connects to whatever tools you already run. You don't need to understand how it works. You just need it to run.</p>
+  <!-- SYSTEMS -->
+  <section class="sec" id="services">
+    <div class="wrap sec-head">
+      <span class="label b">What we build</span>
+      <h2 class="h-l" data-split>Seven systems. One team. <em class="y">Everything automated.</em></h2>
+      <p class="lede" data-rv>Every system is built around how you work, tested before launch and handed over ready to use. You don't need to know how it works.</p>
     </div>
-  </div>
+    <div class="wrap">
+      <article class="vs" id="bots">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Telegram &amp; WhatsApp bots</h3>
+          <p class="lede">Customers message instead of calling, and every unanswered one goes elsewhere. Our bots reply in seconds, in your voice, around the clock.</p>
+          <ul><li>Instant replies to FAQs — hours, prices, location, services</li><li>Appointment booking &amp; confirmation without you lifting a finger</li><li>Responds in your customers’ language</li><li>Collects customer name, contact, and request automatically</li><li>Notifies you when a real conversation needs your attention</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Live Bot</b><span class="label">Sample · Active</span></div>
+          <div class="vc-stats"><div><strong>2s</strong><span>Average reply time</span></div><div><strong>100%</strong><span>Messages answered</span></div></div>
+          <ul class="vc-list"><li><i>→</i><span>Customer messages on Telegram</span></li><li><i>→</i><span>Bot replies instantly in their language</span></li><li><i>→</i><span>Booking confirmed &amp; saved automatically</span></li><li><i>→</i><span>You get a notification summary</span></li></ul>
+          <div class="chips"><span>Telegram</span><span>WhatsApp</span><span>Multilingual</span><span>24/7</span></div>
+        </div>
+      </article>
+      <article class="vs" id="clinic">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">AI receptionist for clinics</h3>
+          <p class="lede">A 24-hour front desk. Appointments, doctor info and follow-ups handled instantly — no more missed calls.</p>
+          <ul><li>Books, reschedules, and cancels patient appointments automatically</li><li>Answers questions about doctors, services, and clinic hours</li><li>Sends appointment reminders 24h and 1h before</li><li>Collects patient name, DOB, and reason for visit</li><li>Escalates urgent cases directly to clinic staff</li><li>Sends post-visit follow-up to collect feedback</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Clinic Bot</b><span class="label">Sample · Today's slots</span></div>
+          <div class="vc-slots"><span><b>09:00</b>Booked</span><span><b>09:30</b>Booked</span><span class="free"><b>10:00</b>Free</span><span><b>10:30</b>Booked</span><span class="free"><b>11:00</b>Free</span><span class="free"><b>11:30</b>Free</span></div>
+          <ul class="vc-list"><li><i>★</i><span>Patient books via Telegram at 11pm</span></li><li><i>★</i><span>Reminder sent 24h before appointment</span></li><li><i>★</i><span>Post-visit follow-up sent automatically</span></li></ul>
+          <div class="chips"><span>Appointments</span><span>Reminders</span><span>Follow-ups</span></div>
+        </div>
+      </article>
+      <article class="vs" id="salon">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">AI receptionist for salons &amp; spas</h3>
+          <p class="lede">You can't answer Telegram mid-haircut. Your AI receptionist handles every enquiry, so you never lose a booking.</p>
+          <ul><li>Books appointments with specific masters or services</li><li>Sends your price list and service menu automatically</li><li>Handles "is X master free on Friday?" questions instantly</li><li>Sends a confirmation and reminder before every appointment</li><li>Asks for a review after the visit — on autopilot</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Salon Bot</b><span class="label">Sample · Online</span></div>
+          <div class="vc-chat"><p>Manikur qancha turadi?</p><p class="bot">Albatta! Narx ro'yxatini hoziroq yuboraman. Qaysi ustaga yozib qo'yay? 💅</p><p>Shahlo bo'sh bo'lsa, shanba kuni</p><p class="bot">Shahlo shanba 11:00 yoki 14:00 bo'sh. Qaysi birini tanlaysiz?</p></div>
+          <div class="chips"><span>Bookings</span><span>Price menu</span><span>Reminders</span></div>
+        </div>
+      </article>
+      <article class="vs" id="booking">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Appointment booking system</h3>
+          <p class="lede">Booking across Telegram, WhatsApp or your website — one calendar, no double bookings, automatic reminders.</p>
+          <ul><li>Real-time calendar management — no double bookings, ever</li><li>Automated confirmation messages sent immediately on booking</li><li>Reminder sequence: 24h before, 1h before, day-of</li><li>Handles reschedule and cancellation requests automatically</li><li>Daily summary sent to you every morning</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Today's bookings</b><span class="label">Sample · Synced</span></div>
+          <div class="vc-stats"><div><strong>12</strong><span>Booked today</span></div><div><strong>0</strong><span>No-shows this week</span></div></div>
+          <ul class="vc-list"><li><i>AM</i><span>Morning summary sent to your phone</span></li><li><i>24h</i><span>Reminder sent to each customer</span></li><li><i>1h</i><span>Final reminder with your address</span></li><li><i>✓</i><span>Review request sent after appointment</span></li></ul>
+        </div>
+      </article>
+      <article class="vs" id="reviews">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Auto review requests</h3>
+          <p class="lede">80 reviews beats 8, every time. Most happy customers just weren't asked — our system asks every one at the right moment.</p>
+          <ul><li>Message sent automatically after every visit or purchase</li><li>Direct link to your Google review page — one tap to leave a review</li><li>Polite follow-up sent if no review after 48 hours</li><li>Works via Telegram, WhatsApp, or SMS</li><li>Clients average 3–5 new Google reviews per week</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Reviews this month</b><span class="label">Sample · Auto</span></div>
+          <div class="vc-rev"><p><b aria-label="5 stars">★★★★★</b><br>Juda yaxshi xizmat! Tez va sifatli.</p><p><b aria-label="5 stars">★★★★★</b><br>Очень профессиональный подход, рекомендую.</p><p><b aria-label="5 stars">★★★★★</b><br>Best in the area, will definitely return.</p></div>
+          <p class="vc-note">Requests sent automatically after every visit</p>
+        </div>
+      </article>
+      <article class="vs" id="leads">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">Lead capture &amp; follow-up</h3>
+          <p class="lede">Every enquiry captured, qualified and followed up until they book or opt out.</p>
+          <ul><li>Captures name, contact, and interest from every enquiry</li><li>Sends relevant info and pricing based on what they asked</li><li>Follows up automatically after 24h if they didn't respond</li><li>Sends a special offer to leads who went cold after 7 days</li><li>Weekly lead report delivered to you every Monday</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Lead pipeline</b><span class="label">Sample · This week</span></div>
+          <ul class="vc-list"><li><i>NEW</i><span>Aziz enquired about pricing · captured</span></li><li><i>F/U</i><span>Nodira — follow-up sent · 24h no reply</span></li><li><i>HOT</i><span>Jasur replied — ready to book</span></li><li><i>WIN</i><span>Malika booked after 7-day offer</span></li></ul>
+        </div>
+      </article>
+      <article class="vs" id="crm">
+        <div class="vs-copy" data-rv>
+          <h3 class="h-m">One simple screen. <em class="g">All your business in it.</em></h3>
+          <p class="lede">A simple CRM interface for small teams. Enter data once and it syncs everywhere, including your existing CRM and Zapier.</p>
+          <ul><li>A simple, custom interface built around how your team actually works — not a generic template</li><li>Connects to your existing CRM instead of replacing it, so nothing you rely on breaks</li><li>Links to your Zapier account so your premium automations keep running through the new system</li><li>One dashboard view of leads, deals, or jobs — whatever actually matters to your business</li><li>Your team enters data once — no more copying the same information into three different tools</li></ul>
+        </div>
+        <div class="vc" data-rv>
+          <div class="vc-top"><b>Custom CRM</b><span class="label">Sample · Connected</span></div>
+          <ul class="vc-list"><li><i>→</i><span>Your team logs into one simple screen</span></li><li><i>→</i><span>Data syncs to your existing CRM automatically</span></li><li><i>→</i><span>Zapier triggers fire your other connected apps</span></li><li><i>→</i><span>Everything shows up on one dashboard</span></li></ul>
+          <div class="chips"><span>Zapier-ready</span><span>Any CRM</span><span>Custom interface</span><span>Real-time sync</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  <!-- SERVICE 1: Telegram & WhatsApp Bots -->
-  <div class="svc-block section" id="bots">
-    <div class="container svc-grid">
-      <div class="svc-copy reveal">
-        <div data-i18n="svc1_label" class="svc-label">Service 01</div>
-        <h2 class="display" data-i18n="svc1_h2">Telegram & WhatsApp bots</h2>
-        <p data-i18n="svc1_p">More and more customers don't call — they message. Every unanswered message is a customer who moved on to your competitor. Our bots reply in seconds, in your language, in your voice, around the clock.</p>
-        <div class="feature-list">
-          <div data-i18n="svc1_f1" class="feature-item">Instant replies to FAQs — hours, prices, location, services</div>
-          <div data-i18n="svc1_f2" class="feature-item">Appointment booking & confirmation without you lifting a finger</div>
-          <div data-i18n="svc1_f3" class="feature-item">Responds in your customers’ language</div>
-          <div data-i18n="svc1_f4" class="feature-item">Collects customer name, contact, and request automatically</div>
-          <div data-i18n="svc1_f5" class="feature-item">Notifies you when a real conversation needs your attention</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Live Bot</div>
-            <div class="live-pill">Active</div>
-          </div>
-          <div class="stat-row">
-            <div class="stat-box"><strong>2s</strong><span>Average reply time</span></div>
-            <div class="stat-box"><strong>100%</strong><span>Messages answered</span></div>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="step-num">01</div>Customer messages on Telegram</div>
-            <div class="flow-step"><div class="step-num">02</div>Bot replies instantly in their language</div>
-            <div class="flow-step"><div class="step-num">03</div>Booking confirmed & saved automatically</div>
-            <div class="flow-step"><div class="step-num">04</div>You get a notification summary</div>
-          </div>
-          <div class="platform-chips">
-            <div class="platform-chip">Telegram</div>
-            <div class="platform-chip">WhatsApp</div>
-            <div class="platform-chip">Multilingual</div>
-            <div class="platform-chip">24/7</div>
-          </div>
-        </div>
+  <!-- INDUSTRIES -->
+  <section class="sec sg" id="industries">
+    <div class="wrap sec-head">
+      <span class="label b">Where we're focused right now</span>
+      <h2 class="h-l" data-split>Real estate acquisitions &amp; property operations</h2>
+      <p class="lede" data-rv>This works for any business. Right now we're focused on real estate, title and property management, where the busywork is heaviest.</p>
+    </div>
+  </section>
+  <!-- INDUSTRIES: one gold thread through one handmade object per industry (assets/js/home/thread.js) -->
+  <section class="th">
+    <div class="th-stage">
+      <nav class="th-nav" aria-label="Industries"><button type="button">Acquisitions</button><button type="button">Property</button><button type="button">Title</button><button type="button">Investors</button><button type="button">Firms</button><button type="button">Agencies</button></nav>
+      <div class="th-copy">
+        <article class="th-item" data-obj="building" data-flow="Owner enquiry|Lead score|Follow-up|Deal stage|Offer sent">
+          <span class="label b">Featured</span><h3 class="h-l">Real Estate Acquisitions</h3><p>Deal sourcing, owner-inquiry scoring, follow-up sequences, and a CRM view of every deal's stage.</p><a class="arrow-link" href="/automation/real-estate" aria-label="See the system: Real Estate Acquisitions">See the system ↗</a>
+        </article>
+        <article class="th-item" data-obj="keys" data-flow="Tenant message|Triage|Work order|Vendor booked|Renewal">
+          <span class="label b">Property</span><h3 class="h-l">Property Management</h3><p>Tenant inquiries, maintenance requests, and renewal follow-ups — handled without a full-time front desk.</p><a class="arrow-link" href="/automation/property-management" aria-label="See the system: Property Management">See the system ↗</a>
+        </article>
+        <article class="th-item" data-obj="deed" data-flow="File opened|Docs chased|Status update|Closing set|Funded">
+          <span class="label b">Closings</span><h3 class="h-l">Title Companies</h3><p>Status updates, document chasing, and closing-day coordination running on autopilot.</p><a class="arrow-link" href="/automation/title-companies" aria-label="See the system: Title Companies">See the system ↗</a>
+        </article>
+        <article class="th-item" data-obj="growth" data-flow="Listing feed|Buy-box match|Comps pulled|Deal alert|Pipeline">
+          <span class="label b">Deal flow</span><h3 class="h-l">Real Estate Investors</h3><p>Deal flow scoring and market intelligence feeds, built around your specific buy criteria.</p><a class="arrow-link" href="/automation/real-estate-investors" aria-label="See the system: Real Estate Investors">See the system ↗</a>
+        </article>
+        <article class="th-item" data-obj="briefcase" data-flow="Intake form|Qualified|Consult booked|Reminder|Client file">
+          <span class="label b">Firms</span><h3 class="h-l">Professional Services</h3><p>Client intake, scheduling, and follow-up — for firms who bill hours, not front-desk time.</p><a class="arrow-link" href="/automation/professional-services" aria-label="See the system: Professional Services">See the system ↗</a>
+        </article>
+        <article class="th-item" data-obj="megaphone" data-flow="New lead|Routed|Onboarding|Weekly report|Renewal">
+          <span class="label b">Agencies</span><h3 class="h-l">Agencies</h3><p>Client reporting, lead routing, and onboarding sequences that don't need a project manager to babysit them.</p><a class="arrow-link" href="/automation/agencies" aria-label="See the system: Agencies">See the system ↗</a>
+        </article>
       </div>
     </div>
-  </div>
-
-  <!-- SERVICE 2: AI Receptionist for Clinics -->
-  <div class="svc-block section" id="clinic">
-    <div class="container svc-grid flip">
-      <div class="svc-copy reveal">
-        <div data-i18n="svc2_label" class="svc-label">Service 02</div>
-        <h2 class="display" data-i18n="svc2_h2">AI receptionist for clinics</h2>
-        <p data-i18n="svc2_p">Your front desk, running 24 hours a day. Patients message asking for appointments, doctor info, or test results follow-up — your AI handles it all instantly. No more missed calls, no more "please call back tomorrow."</p>
-        <div class="feature-list">
-          <div data-i18n="svc2_f1" class="feature-item">Books, reschedules, and cancels patient appointments automatically</div>
-          <div data-i18n="svc2_f2" class="feature-item">Answers questions about doctors, services, and clinic hours</div>
-          <div data-i18n="svc2_f3" class="feature-item">Sends appointment reminders 24h and 1h before</div>
-          <div data-i18n="svc2_f4" class="feature-item">Collects patient name, DOB, and reason for visit</div>
-          <div data-i18n="svc2_f5" class="feature-item">Escalates urgent cases directly to clinic staff</div>
-          <div data-i18n="svc2_f6" class="feature-item">Sends post-visit follow-up to collect feedback</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Clinic Bot</div>
-            <div class="live-pill">Today's slots</div>
-          </div>
-          <div class="clinic-row">
-            <div class="appt-slot taken"><span class="slot-time">09:00</span>Booked</div>
-            <div class="appt-slot taken"><span class="slot-time">09:30</span>Booked</div>
-            <div class="appt-slot avail"><span class="slot-time">10:00</span>Free</div>
-            <div class="appt-slot taken"><span class="slot-time">10:30</span>Booked</div>
-            <div class="appt-slot avail"><span class="slot-time">11:00</span>Free</div>
-            <div class="appt-slot avail"><span class="slot-time">11:30</span>Free</div>
-          </div>
-          <div class="flow-steps" style="margin-top:8px">
-            <div class="flow-step"><div class="step-num">★</div>Patient books via Telegram at 11pm</div>
-            <div class="flow-step"><div class="step-num">★</div>Reminder sent 24h before appointment</div>
-            <div class="flow-step"><div class="step-num">★</div>Post-visit follow-up sent automatically</div>
-          </div>
-          <div class="platform-chips" style="margin-top:auto">
-            <div class="platform-chip">Appointments</div>
-            <div class="platform-chip">Reminders</div>
-            <div class="platform-chip">Follow-ups</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 3: AI Receptionist for Salons/Spas -->
-  <div class="svc-block section" id="salon">
-    <div class="container svc-grid">
-      <div class="svc-copy reveal">
-        <div data-i18n="svc3_label" class="svc-label">Service 03</div>
-        <h2 class="display" data-i18n="svc3_h2">AI receptionist for salons & spas</h2>
-        <p data-i18n="svc3_p">You can't answer Telegram while you're doing a client's hair. Your AI receptionist handles every enquiry — which master is free, how much a service costs, when the next slot is — so you never lose a booking again.</p>
-        <div class="feature-list">
-          <div data-i18n="svc3_f1" class="feature-item">Books appointments with specific masters or services</div>
-          <div data-i18n="svc3_f2" class="feature-item">Sends your price list and service menu automatically</div>
-          <div data-i18n="svc3_f3" class="feature-item">Handles "is X master free on Friday?" questions instantly</div>
-          <div data-i18n="svc3_f4" class="feature-item">Sends a confirmation and reminder before every appointment</div>
-          <div data-i18n="svc3_f5" class="feature-item">Asks for a review after the visit — on autopilot</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Salon Bot</div>
-            <div class="live-pill">Online</div>
-          </div>
-          <div class="chat-msgs" style="gap:8px">
-            <div class="msg">
-              <div class="bubble bubble-user" style="font-size:.84rem;padding:9px 13px">Manikur qancha turadi?</div>
-            </div>
-            <div class="msg user">
-              <div class="bubble bubble-bot" style="font-size:.84rem;padding:9px 13px">Albatta! Narx ro'yxatini hoziroq yuboraman. Qaysi ustaga yozib qo'yay? 💅</div>
-            </div>
-            <div class="msg">
-              <div class="bubble bubble-user" style="font-size:.84rem;padding:9px 13px">Shahlo bo'sh bo'lsa, shanba kuni</div>
-            </div>
-            <div class="msg user">
-              <div class="bubble bubble-bot" style="font-size:.84rem;padding:9px 13px">Shahlo shanba 11:00 yoki 14:00 bo'sh. Qaysi birini tanlaysiz?</div>
-            </div>
-          </div>
-          <div class="platform-chips" style="margin-top:auto">
-            <div class="platform-chip">Bookings</div>
-            <div class="platform-chip">Price menu</div>
-            <div class="platform-chip">Reminders</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 4: Appointment Booking System -->
-  <div class="svc-block section" id="booking">
-    <div class="container svc-grid flip">
-      <div class="svc-copy reveal">
-        <div data-i18n="svc4_label" class="svc-label">Service 04</div>
-        <h2 class="display" data-i18n="svc4_h2">Appointment booking system</h2>
-        <p data-i18n="svc4_p">A standalone automated booking system that works across any channel — Telegram, WhatsApp, or your website. Manages your calendar, prevents double bookings, and sends reminders without any manual work from your side.</p>
-        <div class="feature-list">
-          <div data-i18n="svc4_f1" class="feature-item">Real-time calendar management — no double bookings, ever</div>
-          <div data-i18n="svc4_f2" class="feature-item">Automated confirmation messages sent immediately on booking</div>
-          <div data-i18n="svc4_f3" class="feature-item">Reminder sequence: 24h before, 1h before, day-of</div>
-          <div data-i18n="svc4_f4" class="feature-item">Handles reschedule and cancellation requests automatically</div>
-          <div data-i18n="svc4_f5" class="feature-item">Daily summary sent to you every morning</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Today's bookings</div>
-            <div class="live-pill">Synced</div>
-          </div>
-          <div class="stat-row">
-            <div class="stat-box"><strong>12</strong><span>Booked today</span></div>
-            <div class="stat-box"><strong>0</strong><span>No-shows this week</span></div>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="step-num">AM</div>Morning summary sent to your phone</div>
-            <div class="flow-step"><div class="step-num">24h</div>Reminder sent to each customer</div>
-            <div class="flow-step"><div class="step-num">1h</div>Final reminder with your address</div>
-            <div class="flow-step"><div class="step-num">✓</div>Review request sent after appointment</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 5: Auto Review Requests -->
-  <div class="svc-block section" id="reviews">
-    <div class="container svc-grid">
-      <div class="svc-copy reveal">
-        <div data-i18n="svc5_label" class="svc-label">Service 05</div>
-        <h2 class="display" data-i18n="svc5_h2">Auto review requests</h2>
-        <p data-i18n="svc5_p">A business with 80 Google reviews wins over one with 8 — every single time. Most happy customers never leave a review because nobody asked them. We build a system that asks every customer, automatically, at exactly the right moment.</p>
-        <div class="feature-list">
-          <div data-i18n="svc5_f1" class="feature-item">Message sent automatically after every visit or purchase</div>
-          <div data-i18n="svc5_f2" class="feature-item">Direct link to your Google review page — one tap to leave a review</div>
-          <div data-i18n="svc5_f3" class="feature-item">Polite follow-up sent if no review after 48 hours</div>
-          <div data-i18n="svc5_f4" class="feature-item">Works via Telegram, WhatsApp, or SMS</div>
-          <div data-i18n="svc5_f5" class="feature-item">Clients average 3–5 new Google reviews per week</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Reviews this month</div>
-            <div class="live-pill">Auto</div>
-          </div>
-          <div class="review-row">
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <div class="review-text">Juda yaxshi xizmat! Tez va sifatli.</div>
-              <div class="review-meta">2h ago</div>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <div class="review-text">Очень профессиональный подход, рекомендую.</div>
-              <div class="review-meta">Yesterday</div>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <div class="review-text">Best in the area, will definitely return.</div>
-              <div class="review-meta">3d ago</div>
-            </div>
-          </div>
-          <div class="review-auto-badge">Requests sent automatically after every visit</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 6: Lead Capture & Follow-up -->
-  <div class="svc-block section" id="leads">
-    <div class="container svc-grid flip">
-      <div class="svc-copy reveal">
-        <div data-i18n="svc6_label" class="svc-label">Service 06</div>
-        <h2 class="display" data-i18n="svc6_h2">Lead capture & follow-up</h2>
-        <p data-i18n="svc6_p">Every person who messages you and doesn't book is a lost lead. Our system captures every enquiry, qualifies it, and follows up automatically until they convert or opt out. No lead slips through the cracks.</p>
-        <div class="feature-list">
-          <div data-i18n="svc6_f1" class="feature-item">Captures name, contact, and interest from every enquiry</div>
-          <div data-i18n="svc6_f2" class="feature-item">Sends relevant info and pricing based on what they asked</div>
-          <div data-i18n="svc6_f3" class="feature-item">Follows up automatically after 24h if they didn't respond</div>
-          <div data-i18n="svc6_f4" class="feature-item">Sends a special offer to leads who went cold after 7 days</div>
-          <div data-i18n="svc6_f5" class="feature-item">Weekly lead report delivered to you every Monday</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Lead pipeline</div>
-            <div class="live-pill">This week</div>
-          </div>
-          <div class="lead-msgs">
-            <div class="lead-msg"><div class="lead-icon">NEW</div>Aziz enquired about pricing · captured</div>
-            <div class="lead-msg"><div class="lead-icon">F/U</div>Nodira — follow-up sent · 24h no reply</div>
-            <div class="lead-msg"><div class="lead-icon">HOT</div>Jasur replied — ready to book</div>
-            <div class="lead-msg"><div class="lead-icon">WIN</div>Malika booked after 7-day offer</div>
-          </div>
-          <div style="margin-top:12px">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span style="font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,226,.5);font-weight:900">Leads converted this month</span>
-              <span style="font-family:var(--mono);font-size:.58rem;color:var(--brass-2);font-weight:900">68%</span>
-            </div>
-            <div class="lead-bar"><div class="lead-bar-fill"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 7: Custom CRM Builds -->
-  <div class="svc-block section" id="crm">
-    <div class="container svc-grid">
-      <div class="svc-copy reveal">
-        <div class="svc-label">Service 07</div>
-        <h2 class="display">One simple screen. All your business in it.</h2>
-        <p>Most CRMs are built for enterprise teams, not for a 5-person shop that just needs somewhere to put its leads and deals. We build a simplified interface just for your team — enter your data once, and it syncs everywhere it needs to, including your existing CRM and your Zapier account.</p>
-        <div class="feature-list">
-          <div class="feature-item">A simple, custom interface built around how your team actually works — not a generic template</div>
-          <div class="feature-item">Connects to your existing CRM instead of replacing it, so nothing you rely on breaks</div>
-          <div class="feature-item">Links to your Zapier account so your premium automations keep running through the new system</div>
-          <div class="feature-item">One dashboard view of leads, deals, or jobs — whatever actually matters to your business</div>
-          <div class="feature-item">Your team enters data once — no more copying the same information into three different tools</div>
-        </div>
-      </div>
-      <div class="svc-visual reveal">
-        <div class="visual-inner">
-          <div class="visual-top">
-            <div class="visual-title">Custom CRM</div>
-            <div class="live-pill">Connected</div>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="step-num">01</div>Your team logs into one simple screen</div>
-            <div class="flow-step"><div class="step-num">02</div>Data syncs to your existing CRM automatically</div>
-            <div class="flow-step"><div class="step-num">03</div>Zapier triggers fire your other connected apps</div>
-            <div class="flow-step"><div class="step-num">04</div>Everything shows up on one dashboard</div>
-          </div>
-          <div class="platform-chips">
-            <div class="platform-chip">Zapier-ready</div>
-            <div class="platform-chip">Any CRM</div>
-            <div class="platform-chip">Custom interface</div>
-            <div class="platform-chip">Real-time sync</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOCUS VERTICAL CALLOUT -->
-  <div class="section focus-callout">
-    <div class="container">
-      <div class="reveal focus-card">
-        <div>
-          <div class="eyebrow">Where we're focused right now</div>
-          <h2 class="display">Real estate acquisitions & property operations</h2>
-          <p class="lead">Everything on this page works for any business. Right now we're going deep on one vertical — real estate acquisitions, title companies, and property management — where manual busywork is heaviest and the ROI from automating it is clearest.</p>
-        </div>
-        <a href="/automation/real-estate" class="btn btn-primary">See what we build for real estate →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- DIFFERENTIATION STATEMENT -->
-  <div class="section statement">
-    <div class="container reveal">
-      <div class="eyebrow">Why Clannco</div>
-      <h2 class="display">You're not paying for automation.<br>You're paying to get your time back —<br>and we don't stop building until you do.</h2>
-      <p class="lead">No handoff, no walking away after launch. We watch how the system performs, fix what doesn't work, and keep improving it — because your ROI is what we're actually being paid for.</p>
-    </div>
-  </div>
+  </section>
 
   <!-- PRICING -->
-  <section class="pricing-section" id="pricing">
-    <div class="container">
-      <div class="pricing-head reveal">
-        <div class="eyebrow" data-i18n="pricing_eyebrow">Pricing</div>
-        <h2 class="display" data-i18n="pricing_h2">Priced for your business. Not a template.</h2>
-        <p class="lead" data-i18n="pricing_lead">Every automation is scoped around what your business actually needs. Tell us what you want to solve — we'll come back with a clear proposal, timeline, and cost. No surprises, no jargon.</p>
+  <section class="sec" id="pricing">
+    <div class="wrap sec-head">
+      <span class="label b">Pricing</span>
+      <h2 class="h-l" data-split>Priced for your business. <em class="g">Not a template.</em></h2>
+      <p class="lede" data-rv>Tell us what you want to solve and we'll send a clear proposal, timeline and cost. No jargon.</p>
+    </div>
+    <div class="wrap">
+      <div class="gaps" style="margin-top:0">
+        <article class="gap" data-rv><h3>Telegram &amp; WhatsApp Bots</h3><p>FAQ replies, appointment booking, lead capture — any business type, any language.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Telegram &amp; WhatsApp Bots">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>AI Receptionist — Clinic</h3><p>Patient booking, reminders, follow-ups, urgent escalation — running 24/7.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: AI Receptionist — Clinic">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>AI Receptionist — Salon &amp; Spa</h3><p>Master scheduling, price menu, reminders, post-visit review requests.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: AI Receptionist — Salon &amp; Spa">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Appointment Booking</h3><p>Full calendar management across Telegram, WhatsApp, and your website.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Appointment Booking">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Auto Review Requests</h3><p>Automated post-visit review collection via Telegram, WhatsApp, or SMS.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Auto Review Requests">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Lead Capture &amp; Follow-up</h3><p>Qualify, nurture, and convert every enquiry — automatically, around the clock.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Lead Capture &amp; Follow-up">Get a quote ↗</a></article>
+        <article class="gap" data-rv><h3>Custom CRM Build</h3><p>A simplified interface for your team, synced with your existing CRM and connected to Zapier.</p><a class="arrow-link" href="#contact" aria-label="Get a quote: Custom CRM Build">Get a quote ↗</a></article>
       </div>
-
-      <div class="quote-grid reveal">
-        <div class="quote-card">
-          <div class="quote-icon">BOT</div>
-          <h3 data-i18n="quote1">Telegram & WhatsApp Bots</h3>
-          <p data-i18n="qd1">FAQ replies, appointment booking, lead capture — any business type, any language.</p>
-          <a href="#contact" class="btn btn-ghost" data-i18n="quote_cta">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">CLI</div>
-          <h3 data-i18n="quote2">AI Receptionist — Clinic</h3>
-          <p data-i18n="qd2">Patient booking, reminders, follow-ups, urgent escalation — running 24/7.</p>
-          <a href="#contact" class="btn btn-ghost" data-i18n="quote_cta">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">SPA</div>
-          <h3 data-i18n="quote3">AI Receptionist — Salon & Spa</h3>
-          <p data-i18n="qd3">Master scheduling, price menu, reminders, post-visit review requests.</p>
-          <a href="#contact" class="btn btn-ghost" data-i18n="quote_cta">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">BKG</div>
-          <h3 data-i18n="quote4">Appointment Booking</h3>
-          <p data-i18n="qd4">Full calendar management across Telegram, WhatsApp, and your website.</p>
-          <a href="#contact" class="btn btn-ghost" data-i18n="quote_cta">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">REV</div>
-          <h3 data-i18n="quote5">Auto Review Requests</h3>
-          <p data-i18n="qd5">Automated post-visit review collection via Telegram, WhatsApp, or SMS.</p>
-          <a href="#contact" class="btn btn-ghost" data-i18n="quote_cta">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">LDR</div>
-          <h3 data-i18n="quote6">Lead Capture & Follow-up</h3>
-          <p data-i18n="qd6">Qualify, nurture, and convert every enquiry — automatically, around the clock.</p>
-          <a href="#contact" class="btn btn-ghost" data-i18n="quote_cta">Get a quote →</a>
-        </div>
-        <div class="quote-card">
-          <div class="quote-icon">CRM</div>
-          <h3>Custom CRM Build</h3>
-          <p>A simplified interface for your team, synced with your existing CRM and connected to Zapier.</p>
-          <a href="#contact" class="btn btn-ghost">Get a quote →</a>
-        </div>
-      </div>
-
-      <div class="pricing-note reveal" data-i18n="pricing_note">
-        All automations include a one-time setup and a small monthly maintenance fee. Bundle two or more and we'll work out a package deal. Message us on WhatsApp or fill in the form below — we'll reply within 24 hours.
-      </div>
+      <p class="vp-note-l" data-rv>One-time setup plus a small monthly maintenance fee. Bundle two or more for a package deal. We reply within 24 hours.</p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <div class="faq-head reveal">
-        <div class="eyebrow" data-i18n="faq_eyebrow">Common questions</div>
-        <h2 class="display" data-i18n="faq_h2">Everything you want to know.</h2>
+  <section class="sec" id="faq">
+    <div class="wrap fq">
+      <div class="split-l">
+        <span class="label b">Common questions</span>
+        <h2 class="h-l" data-split>Everything you want to know.</h2>
       </div>
-      <div class="faq-list reveal">
-        <div class="faq-item open">
-          <button class="faq-q" type="button" data-i18n="faq_q1">Do my customers need to download anything?<span class="faq-plus">+</span></button>
-          <div data-i18n="faq_a1" class="faq-a">No. Everything runs inside Telegram or WhatsApp — apps your customers already have on their phones. They just message your business number or Telegram channel as normal, and the bot handles it from there.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q2">Can the bot speak my customers’ language?<span class="faq-plus">+</span></button>
-          <div data-i18n="faq_a2" class="faq-a">Yes. Our bots are multilingual and automatically respond in whatever language the customer writes in — English, Spanish, Russian, Arabic, or any other language your customers use. Just tell us what you need.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q3">What happens if the bot can't answer something?<span class="faq-plus">+</span></button>
-          <div data-i18n="faq_a3" class="faq-a">The bot is trained on your specific business — your services, prices, hours, FAQs. For anything outside that, it collects the customer's details and sends you a notification so you can follow up personally. No customer gets left with no response.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q4">How long does setup take?<span class="faq-plus">+</span></button>
-          <div data-i18n="faq_a4" class="faq-a">Most automations go live in 5–7 days from when you send us your business info. We build, test, and deploy everything. You don't need to do anything technical — just answer a few questions about your business and we handle the rest.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q5">Can I change what the bot says later?<span class="faq-plus">+</span></button>
-          <div data-i18n="faq_a5" class="faq-a">Yes. Ongoing edits and updates are covered as part of your plan. If your prices change, you add a new service, or you want the bot to handle something new — just message us and we'll update it within 24 hours.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" data-i18n="faq_q6">Is this separate from the main Clannco plans?<span class="faq-plus">+</span></button>
-          <div data-i18n="faq_a6" class="faq-a">Yes. Automation is a standalone service, separate from the website and social media plans. However, if you're already a Clannco client, you get priority setup and a discount on any automation. Message us to discuss.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">Can this connect to the CRM we already use?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Yes. We build a simpler day-to-day interface for your team and sync it with whatever CRM you already have — HubSpot, Pipedrive, a spreadsheet, or something custom. Nothing you rely on today gets replaced unless you want it to.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">We already use Zapier — does that still work?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Yes. If you have a Zapier account, especially a paid plan, we connect it directly so your existing Zapier automations keep running through the new system instead of being rebuilt from scratch.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button">You mention real estate a lot — do you only work with real estate businesses?<span class="faq-plus">+</span></button>
-          <div class="faq-a">No. Everything on this page applies to any business type. Real estate acquisitions, title companies, and property management are where we're focused right now because that's where the manual work is heaviest — but the same systems apply to clinics, agencies, retailers, and everything in between.</div>
-        </div>
+      <div class="fq-list" data-rv>
+        <details open><summary>Do my customers need to download anything?</summary><p class="fq-a">No. It all runs inside Telegram or WhatsApp. Customers message you as normal and the bot takes it from there.</p></details>
+        <details><summary>Can the bot speak my customers’ language?</summary><p class="fq-a">Yes. It replies in whatever language the customer writes in — English, Spanish, Russian, Arabic or others.</p></details>
+        <details><summary>What happens if the bot can't answer something?</summary><p class="fq-a">It takes the customer's details and notifies you, so you can follow up personally. No one is left without a response.</p></details>
+        <details><summary>How long does setup take?</summary><p class="fq-a">Most go live 5–7 days after you send your business info. You answer a few questions; we build, test and deploy.</p></details>
+        <details><summary>Can I change what the bot says later?</summary><p class="fq-a">Yes. Edits are part of your plan. Message us and we'll update it within 24 hours.</p></details>
+        <details><summary>Is this separate from the main Clannco plans?</summary><p class="fq-a">Yes, it's a standalone service. Existing Clannco clients get priority setup and a discount on any automation.</p></details>
+        <details><summary>Can this connect to the CRM we already use?</summary><p class="fq-a">Yes — HubSpot, Pipedrive, a spreadsheet or something custom. We add a simpler interface and sync it. Nothing gets replaced unless you want it to.</p></details>
+        <details><summary>We already use Zapier — does that still work?</summary><p class="fq-a">Yes. We connect your Zapier account directly, so your existing automations keep running.</p></details>
+        <details><summary>You mention real estate a lot — do you only work with real estate businesses?</summary><p class="fq-a">No. The same systems work for clinics, agencies, retailers and more. Real estate is our current focus because the manual work is heaviest there.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section" id="contact">
-    <div class="container cta-inner">
-      <div class="cta-copy reveal">
-        <div class="eyebrow" data-i18n="cta_eyebrow">Get started</div>
-        <h2 class="display" data-i18n="cta_h2">Tell us what you need automated.</h2>
-        <p class="lead" data-i18n="cta_lead">Send us your details and we'll tell you exactly which automation fits your business, how long it takes to set up, and what it costs. No sales pressure. Just a straight answer.</p>
-        <div class="cta-actions">
-          <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20automate%20my%20business" class="btn btn-primary magnetic" target="_blank" rel="noopener" data-i18n="cta_btn3">Message us on WhatsApp ↗</a>
-          <a href="/#contact" class="btn btn-ghost" data-i18n="cta_btn2">Tell us what's slowing you down</a>
+  <!-- CONTACT -->
+  <section class="sec ct" id="contact">
+    <div class="wrap">
+      <span class="label b">Get started</span>
+      <h2 class="h-xl ct-title" style="max-width:16ch;font-size:clamp(2.4rem,7vw,8rem)" data-split>Tell us what you need automated.</h2>
+      <div class="ct-grid">
+        <div class="ct-l" data-rv>
+          <p class="copy">Send your details and we'll tell you which automation fits, how long it takes and what it costs. No sales pressure.</p>
+          <div class="ct-direct">
+            <a href="tel:+918968806535">Prefer a call? Reach us directly <span>↗</span></a>
+            <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20automate%20my%20business" target="_blank" rel="noopener">Or message us on WhatsApp <span>↗</span></a>
+            <a href="mailto:sales@clannco.com">sales@clannco.com <span>↗</span></a>
+          </div>
         </div>
+        <form class="form" data-rv action="https://formsubmit.co/sales@clannco.com" method="POST" onsubmit="var b=this.querySelector('button'); b.textContent='Sending…'; b.disabled=true;">
+          <input type="hidden" name="_subject" value="New automation request — Clannco website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <h3>What can we automate?</h3>
+          <div class="field"><label data-i18n="form_name" for="f-name">Your name</label><input id="f-name" name="name" placeholder="Name" required="" type="text"/></div>
+          <div class="field"><label data-i18n="form_btype" for="f-business_type">Business type</label><select id="f-business_type" name="business_type" required=""><option value="">What kind of business?</option><option>Real estate acquisitions / investor</option><option>Property management company</option><option>Title company</option><option>Clinic / Medical centre</option><option>Hair salon / Barber</option><option>Beauty salon / Spa / Nails</option><option>Restaurant / Café</option><option>Gym / Fitness studio</option><option>Retail / Boutique</option><option>Education / Tutoring</option><option>Agency / Professional services</option><option>Other business</option></select></div>
+          <div class="field"><label data-i18n="form_which" for="f-automation_type">Which automation?</label><select id="f-automation_type" name="automation_type" required=""><option value="">Select a service</option><option>Telegram / WhatsApp Bot</option><option>AI Receptionist — Clinic</option><option>AI Receptionist — Salon &amp; Spa</option><option>Appointment Booking System</option><option>Auto Review Requests</option><option>Lead Capture &amp; Follow-up</option><option>Custom CRM Build</option><option>Not sure — advise me</option></select></div>
+          <div class="field"><label data-i18n="form_city" for="f-city">City</label><input id="f-city" name="city" placeholder="Your city…" required="" type="text"/></div>
+          <button class="btn" type="submit">Send my request ↗</button>
+        </form>
       </div>
-
-      <form class="contact-form reveal" action="https://formsubmit.co/sales@clannco.com" method="POST" onsubmit="handleSubmit(event)">
-        <input type="hidden" name="_subject" value="New automation request — Clannco website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <h3 data-i18n="form_h3">What can we automate?</h3>
-        <div class="form-grid">
-          <div class="field">
-            <label for="f-name" data-i18n="form_name">Your name</label>
-            <input id="f-name" type="text" name="name" placeholder="Name" required>
-          </div>
-          <div class="field">
-            <label for="f-business_type" data-i18n="form_btype">Business type</label>
-            <select id="f-business_type" name="business_type" required>
-              <option value="">What kind of business?</option>
-              <option>Real estate acquisitions / investor</option>
-              <option>Property management company</option>
-              <option>Title company</option>
-              <option>Clinic / Medical centre</option>
-              <option>Hair salon / Barber</option>
-              <option>Beauty salon / Spa / Nails</option>
-              <option>Restaurant / Café</option>
-              <option>Gym / Fitness studio</option>
-              <option>Retail / Boutique</option>
-              <option>Education / Tutoring</option>
-              <option>Agency / Professional services</option>
-              <option>Other business</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-automation_type" data-i18n="form_which">Which automation?</label>
-            <select id="f-automation_type" name="automation_type" required>
-              <option value="">Select a service</option>
-              <option>Telegram / WhatsApp Bot</option>
-              <option>AI Receptionist — Clinic</option>
-              <option>AI Receptionist — Salon & Spa</option>
-              <option>Appointment Booking System</option>
-              <option>Auto Review Requests</option>
-              <option>Lead Capture & Follow-up</option>
-              <option>Custom CRM Build</option>
-              <option>Not sure — advise me</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-city" data-i18n="form_city">City</label>
-            <input id="f-city" type="text" name="city" placeholder="Your city…" required>
-          </div>
-          <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%" data-i18n="form_submit">Send my request →</button>
-        </div>
-      </form>
     </div>
   </section>
-
 </main>
 
-<a href="#contact" class="btn float-cta" data-i18n="float_cta">Get started ↗</a>
-
-<a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05 2C6.51 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.95 9.95 0 0 0 12.05 22c5.54 0 10.03-4.48 10.03-10S17.59 2 12.05 2zm0 18.31c-1.65 0-3.2-.44-4.53-1.22l-.325-.192-3.005.784.802-2.93-.212-.302A8.29 8.29 0 0 1 3.72 12c0-4.6 3.73-8.31 8.33-8.31 4.6 0 8.33 3.71 8.33 8.31 0 4.6-3.73 8.31-8.33 8.31z"/></svg>
-</a>
-
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand-col">
-      <a href="/" class="logo footer-logo" aria-label="Clannco home">
-        <span class="logo-mark"><svg class="clannco-logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">
-          <g fill="none" stroke-linecap="square" stroke-linejoin="round">
-            <path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/>
-            <path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/>
-            <circle class="logo-pin-fill" cx="540" cy="478" r="62"/>
-            <path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/>
-            <path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/>
-          </g>
-        </svg></span>
-        <span>Clannco</span>
-      </a>
-      <p class="footer-tag">AI Automation &amp; Operational Intelligence</p>
-      <a href="#contact" class="btn btn-primary magnetic">Get started ↗</a>
+<footer class="ft">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="/" class="nv-logo" aria-label="Clannco home"><svg class="logo-svg" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path class="logo-c" d="M760 250C682 176 557 150 444 180C263 228 152 397 180 584C209 778 383 907 577 876C660 863 731 822 782 764"/><path class="logo-pin" d="M540 300C640 300 718 378 718 478C718 622 540 788 540 788C540 788 362 622 362 478C362 378 440 300 540 300Z"/><circle class="logo-pin-fill" cx="540" cy="478" r="62"/><path class="logo-knot" d="M250 720L394 864L540 718L686 864L830 720"/><path class="logo-knot logo-knot-thin" d="M368 830L500 698M580 698L712 830"/></svg><span>Clannco</span></a>
+      <p>AI Automation &amp; Operational Intelligence</p>
+      <a href="#contact" class="btn">Book a call ↗</a>
     </div>
-    <nav class="footer-col" aria-label="Footer">
-      <span class="footer-head">Explore</span>
-      <a href="/" data-i18n="nav_home">Home</a>
-      <a href="#bots">Bots</a>
-      <a href="#crm">Custom CRM</a>
-      <a href="/automation/real-estate">Real Estate</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
+    <nav class="ft-col" aria-label="Footer">
+      <span class="label">Explore</span>
+      <a href="/automation/">Automation</a><a href="/#segments">Segments</a><a href="/#work">Work</a><a href="/#system">Growth Systems</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a>
     </nav>
-    <div class="footer-col">
-      <span class="footer-head">Contact</span>
-      <a href="tel:+918968806535">+91 89688 06535</a>
-      <a href="mailto:sales@clannco.com">sales@clannco.com</a>
+    <div class="ft-col">
+      <span class="label">Contact</span>
+      <a href="tel:+918968806535">+91 89688 06535</a><a href="mailto:sales@clannco.com">sales@clannco.com</a>
       <a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">WhatsApp us</a>
     </div>
-    <div class="footer-col">
-      <span class="footer-head">Legal</span>
+    <div class="ft-col">
+      <span class="label">Legal</span>
       <a href="/terms">Terms &amp; Conditions</a>
     </div>
   </div>
-  <div class="container footer-bottom">
-    <span>© 2026 Clannco · AI Automation for local businesses, everywhere</span>
-    <a href="#top" class="footer-top-link">Back to top ↑</a>
-  </div>
-  <div class="footer-mark" aria-hidden="true">Clannco</div>
+  <div class="ft-mark" aria-hidden="true">Clann<b>co</b></div>
+  <div class="ft-bottom"><span>© 2026 Clannco · AI Automation &amp; Operational Intelligence</span><a href="#top">Back to top ↑</a></div>
 </footer>
-</div>
+
+<a href="https://wa.me/918968806535?text=Hi%20Clannco%2C%20I%27d%20like%20to%20know%20more" class="wa" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>
+</a>
 
 <script src="/assets/js/vendor/gsap-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/ScrollTrigger-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/lenis-1.1.14.min.js"></script>
 <script src="/assets/js/vendor/SplitText-3.13.0.min.js"></script>
 <script src="/assets/js/vendor/CustomEase-3.13.0.min.js"></script>
-<script src="/assets/js/vendor/Flip-3.13.0.min.js"></script>
-<script src="/assets/js/vendor/barba-2.10.3.umd.js"></script>
-<script type="module" src="/assets/js/app.js"></script>
+<script type="module" src="/assets/js/home/page.js"></script>
 </body>
 </html>

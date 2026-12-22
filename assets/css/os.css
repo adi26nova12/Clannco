@@ -218,12 +218,11 @@ body::before{opacity:.45}
 .segment-head .eyebrow{grid-column:1/-1}
 .segment-head h2{font-size:clamp(3rem,6vw,7rem);line-height:.86;margin:0}
 .segment-head p{margin:0}
-.segment-grid{counter-reset:seg}
+
 .has-js .segment-grid.reveal{opacity:1;transform:none} /* not part of the reveal pass: the rail animates it */
-.segment-card,.segment-card:hover{position:relative;counter-increment:seg;gap:14px;min-height:360px;padding:30px;border-radius:0;border:1px solid var(--hairline-soft);transform:none;
+.segment-card,.segment-card:hover{position:relative;gap:14px;min-height:360px;padding:30px;border-radius:0;border:1px solid var(--hairline-soft);transform:none;
   background:radial-gradient(260px circle at var(--spot-x,-400px) var(--spot-y,-400px),rgba(201,162,74,.14),transparent 70%),var(--ticks),var(--glass-solid)}
 .segment-card:hover{border-color:var(--hairline)}
-.segment-card::after{content:counter(seg,decimal-leading-zero) / "";position:absolute;right:24px;top:16px;font-family:var(--headline);font-size:4.4rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,162,74,.55)}
 .segment-card h3{margin-top:auto;max-width:80%;font-family:var(--headline);font-size:clamp(1.9rem,2.4vw,2.5rem);font-weight:900;line-height:.88;letter-spacing:-.03em;text-transform:uppercase}
 .segment-card p{max-width:36ch}
 .segment-tag{border-radius:0}
@@ -422,7 +421,7 @@ body[data-page="vertical"] .faq-item{border-radius:0;border-color:var(--hairline
 /* rows */
 .is-console .form-grid{counter-reset:field}
 .is-console .field{position:relative;counter-increment:field;padding-left:36px}
-.is-console .field::before{content:counter(field,decimal-leading-zero) / "";position:absolute;left:0;top:1px;width:26px;
+.is-console .field::before{content:"→" / "";position:absolute;left:0;top:1px;width:26px;
   font-family:var(--mono);font-size:.62rem;font-weight:800;letter-spacing:.08em;color:var(--c-dim);transition:color .3s}
 .is-console .field.is-active::before,.is-console .field.is-done::before{color:var(--c-accent)}
 .is-console .field.is-done::before{content:"✓" / "";font-size:.8rem;top:-1px}
@@ -477,7 +476,6 @@ body[data-page="vertical"] .faq-item{border-radius:0;border-color:var(--hairline
   .segment-head{margin-bottom:28px}
   .segment-grid{gap:12px}
   .segment-card,.segment-card:hover{min-height:0;padding:24px}
-  .segment-card::after{font-size:3rem;top:12px;right:18px}
   .segment-card h3{margin-top:28px;font-size:1.9rem}
   .leak-card{min-height:0;padding:22px}
   .leak-card .tag{margin-bottom:18px}
