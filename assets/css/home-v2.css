@@ -420,6 +420,25 @@ button{font:inherit;color:inherit}
   .vs-copy ul{grid-column:1;grid-row:auto;margin-top:8px}
   .vp-hero .sg-cap{width:auto;inset:auto;align-self:end;margin:58vh var(--pad) 90px}
 }
+/* ---------- terms ---------- */
+.lg-hero{padding:clamp(150px,24vh,250px) 0 clamp(50px,9vh,100px)}
+.lg-hero h1{margin:24px 0 32px}
+.lg-hero .lede{max-width:58ch}
+.lg-date{margin-top:22px;color:var(--mute);font-size:.95rem}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,6vw,110px);align-items:start;padding-bottom:clamp(80px,14vh,160px)}
+.lg-toc{position:sticky;top:100px;display:grid}
+.lg-toc a{padding:7px 0;color:var(--mute);font-weight:600;font-size:.98rem;line-height:1.3;transition:color .25s}
+.lg-toc a:hover,.lg-toc a.cur{color:var(--brass)}
+.lg-body section{padding:clamp(34px,5.5vh,60px) 0;border-top:1px solid var(--line);scroll-margin-top:80px}
+.lg-body section:focus{outline:0}
+.lg-body h2{font-size:clamp(1.5rem,2.5vw,2.6rem);font-weight:750;font-stretch:112%;text-transform:uppercase;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+.lg-body p,.lg-body li{max-width:68ch;margin-top:16px;line-height:1.65;color:rgba(242,239,230,.8)}
+.lg-body ul{list-style:none;margin:0;padding:0}
+.lg-body li{position:relative;padding-left:30px}
+.lg-body li::before{content:"→" / "";position:absolute;left:0;color:var(--brass)}
+.lg-body a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}.lg-toc{position:static}.lg-toc a{padding:9px 0}}
+
 /* menu on phones: nothing may run past the right edge */
 @media (max-width:900px){
   .mn-main,.mn-side{min-width:0;max-width:100%}

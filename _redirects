@@ -1,1 +1,19 @@
 /automation.html   /automation/   301!
+
+# old-design drafts go to the live pages that replaced them
+/files/agencies   /automation/agencies   301!
+/files/agencies.html   /automation/agencies   301!
+/files/professional-services   /automation/professional-services   301!
+/files/professional-services.html   /automation/professional-services   301!
+/files/property-management   /automation/property-management   301!
+/files/property-management.html   /automation/property-management   301!
+/files/real-estate-investors   /automation/real-estate-investors   301!
+/files/real-estate-investors.html   /automation/real-estate-investors   301!
+/files/real-estate   /automation/real-estate   301!
+/files/real-estate.html   /automation/real-estate   301!
+/files/title-companies   /automation/title-companies   301!
+/files/title-companies.html   /automation/title-companies   301!
+/files/automation   /automation/   301!
+/files/automation.html   /automation/   301!
+/files/*   /   301!
+/_proto/*   /   301!
